@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+.thumbnail
+
+# Source HTML (index.html is the published copy)
+Arena Lupilor.dc.html
+
+# Unused working/source images (not referenced by the site)
+uploads/

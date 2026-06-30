@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="description" content="Arena Lupilor Airsoft Club — jocuri private, echipamente profesionale și evenimente tactice MILSIM în România.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.331.0/dist/umd/lucide.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#080A0D;color:#E8E9EC;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#FFC22E;color:#0a0a0a}
+body::-webkit-scrollbar{width:10px}body::-webkit-scrollbar-track{background:#06080a}body::-webkit-scrollbar-thumb{background:#262a31;border-radius:5px}
+input,textarea,button,select{font-family:inherit}
+a{color:inherit}
+.osw{font-family:'Oswald',sans-serif}
+@keyframes fadeUp{from{transform:translateY(22px)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+[data-lucide]{stroke-width:1.75}
+</style>
+</helmet>
+
+<div style="position:relative;min-height:100vh">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:200">
+  <div style="background:#05070a;border-bottom:1px solid rgba(255,255,255,.05)">
+    <div style="max-width:1320px;margin:0 auto;padding:0 22px;height:40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#aeb2b9">
+      <div style="display:flex;align-items:center;gap:22px">
+        <a href="tel:0723773563" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#cfd2d8"><i data-lucide="phone" style="width:14px;height:14px;color:#FFC22E"></i>0723 773 563</a>
+        <span style="{{ dispProgram }}"><i data-lucide="clock" style="width:14px;height:14px;color:#FFC22E"></i>Luni – Duminică 09 – 20</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <a href="#" style="display:inline-flex;color:#cfd2d8"><i data-lucide="facebook" style="width:15px;height:15px"></i></a>
+        <a href="#" style="display:inline-flex;color:#cfd2d8"><i data-lucide="instagram" style="width:15px;height:15px"></i></a>
+        <a href="#" style="display:inline-flex;color:#cfd2d8"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:14px 22px 0">
+    <nav style="max-width:1320px;margin:0 auto;background:linear-gradient(160deg,rgba(22,25,30,.72),rgba(10,12,16,.66));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.09);border-radius:18px;box-shadow:0 18px 50px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px">
+      <a href="#home" onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0">
+        <span style="width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1c1f24,#0a0c0f);border:2px solid #FFC22E;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px -4px rgba(255,194,46,.5)">
+          <i data-lucide="paw-print" style="width:22px;height:22px;color:#FFC22E"></i>
+        </span>
+        <span class="osw" style="{{ dispLogoWord }}" data-logoword>
+          <span style="display:block;font-weight:700;font-size:16px;letter-spacing:.06em;color:#fff">ARENA LUPILOR</span>
+          <span style="display:block;font-size:9px;letter-spacing:.34em;color:#FFC22E;margin-top:2px">AIRSOFT CLUB</span>
+        </span>
+      </a>
+
+      <div data-desknav style="{{ dispDesknav }}">
+        <a href="#home" onClick="{{ goHome }}" style="{{ nv_home }}" style-hover="color:#fff">Home</a>
+        <a href="#despre-noi" onClick="{{ goDespre }}" style="{{ nv_despre }}" style-hover="color:#fff">Despre Noi</a>
+        <span style="position:relative" onMouseEnter="{{ openDrop }}" onMouseLeave="{{ closeDrop }}">
+          <a href="#despre-airsoft" onClick="{{ goAirsoft }}" style="{{ nv_airsoft }}" style-hover="color:#fff">Airsoft<i data-lucide="chevron-down" style="width:15px;height:15px;margin-left:1px"></i></a>
+          <sc-if value="{{ dropOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:100%;left:0;padding-top:12px;z-index:50;animation:drop .18s ease">
+              <div style="min-width:230px;background:linear-gradient(160deg,rgba(24,27,32,.97),rgba(12,14,18,.97));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,194,46,.22);border-radius:14px;padding:8px;box-shadow:0 26px 60px -20px rgba(0,0,0,.9)">
+                <sc-for list="{{ airsoftDrop }}" as="d" hint-placeholder-count="4">
+                  <a href="{{ d.href }}" onClick="{{ d.go }}" style="display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:9px;text-decoration:none;color:#cfd2d8;font-size:14.5px;font-weight:500" style-hover="background:rgba(255,194,46,.12);color:#FFE6A8"><i data-lucide="{{ d.icon }}" style="width:16px;height:16px;color:#FFC22E"></i>{{ d.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </span>
+        <a href="#recrutari" onClick="{{ goRecrutari }}" style="{{ nv_recrutari }}" style-hover="color:#fff">Recrutări</a>
+        <a href="#massacres" onClick="{{ goMassacres }}" style="{{ nv_massacres }}" style-hover="color:#fff"><i data-lucide="flame" style="width:15px;height:15px;color:#FF6A2C"></i>Massacres</a>
+        <a href="#echipament" onClick="{{ goEchipament }}" style="{{ nv_echipament }}" style-hover="color:#fff">Echipament</a>
+        <a href="#servicii" onClick="{{ goServicii }}" style="{{ nv_servicii }}" style-hover="color:#fff">Servicii</a>
+        <a href="#galerie" onClick="{{ goGalerie }}" style="{{ nv_galerie }}" style-hover="color:#fff">Galerie</a>
+        <a href="#contact" onClick="{{ goContact }}" style="{{ nv_contact }}" style-hover="color:#fff">Contact</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <button onClick="{{ toggleSearch }}" aria-label="Caută" style="width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#e8e9ec;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="search" style="width:19px;height:19px"></i></button>
+        <button data-burger onClick="{{ toggleMenu }}" aria-label="Meniu" style="{{ dispBurger }}"><i data-lucide="menu" style="width:21px;height:21px"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:300;background:rgba(5,7,10,.97);backdrop-filter:blur(8px);animation:fadeIn .2s ease;display:flex;flex-direction:column;padding:22px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <span class="osw" style="font-weight:700;font-size:17px;letter-spacing:.06em;color:#fff">ARENA <span style="color:#FFC22E">LUPILOR</span></span>
+      <button onClick="{{ closeMenu }}" aria-label="Închide" style="width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    </div>
+    <div style="margin-top:26px;display:flex;flex-direction:column;gap:4px;overflow:auto">
+      <sc-for list="{{ mobileNav }}" as="m" hint-placeholder-count="9">
+        <a href="{{ m.href }}" onClick="{{ m.go }}" style="{{ m.mStyle }}">{{ m.label }}<i data-lucide="arrow-right" style="width:18px;height:18px;opacity:.5"></i></a>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;color:#9a9ea6;font-size:14px">
+      <a href="tel:0723773563" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#FFC22E"><i data-lucide="phone" style="width:16px;height:16px"></i>0723 773 563</a>
+      <div style="display:flex;gap:16px"><i data-lucide="facebook" style="width:18px;height:18px"></i><i data-lucide="instagram" style="width:18px;height:18px"></i><i data-lucide="youtube" style="width:18px;height:18px"></i></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:300;background:rgba(5,7,10,.93);backdrop-filter:blur(10px);animation:fadeIn .2s ease;display:flex;flex-direction:column;align-items:center;padding:90px 22px 22px">
+    <button onClick="{{ toggleSearch }}" aria-label="Închide" style="position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    <div style="width:100%;max-width:680px">
+      <div style="display:flex;align-items:center;gap:14px;border-bottom:2px solid rgba(255,194,46,.5);padding-bottom:14px">
+        <i data-lucide="search" style="width:26px;height:26px;color:#FFC22E"></i>
+        <input autofocus value="{{ query }}" onInput="{{ onQuery }}" placeholder="Caută pagini, pachete, servicii..." style="flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:23px;font-family:'Oswald',sans-serif" />
+      </div>
+      <div style="margin-top:22px;display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto">
+        <sc-for list="{{ searchResults }}" as="res" hint-placeholder-count="4">
+          <a href="{{ res.href }}" onClick="{{ res.go }}" style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);text-decoration:none" style-hover="border-color:rgba(255,194,46,.4);background:rgba(255,194,46,.06)">
+            <i data-lucide="{{ res.icon }}" style="width:20px;height:20px;color:#FFC22E"></i>
+            <span><span class="osw" style="display:block;font-weight:600;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em">{{ res.title }}</span><span style="font-size:13px;color:#9a9ea6">{{ res.kw }}</span></span>
+            <i data-lucide="arrow-right" style="width:18px;height:18px;color:#6a6e76;margin-left:auto"></i>
+          </a>
+        </sc-for>
+        <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#9a9ea6;font-size:15px;padding:10px 4px">Niciun rezultat pentru căutarea ta.</p>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasLightbox }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:320;background:rgba(3,4,6,.93);backdrop-filter:blur(8px);animation:fadeIn .2s ease;display:flex;align-items:center;justify-content:center;padding:60px 22px">
+    <button onClick="{{ closeLightbox }}" aria-label="Închide" style="position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    <div style="position:relative;width:100%;max-width:960px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid rgba(255,194,46,.25);background:#0c0f13;display:flex;align-items:flex-end">
+      <img data-lb-img alt="{{ lightboxLabel }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+      <span style="position:relative;z-index:1;margin:16px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(6,8,11,.6);padding:6px 12px;border-radius:7px">{{ lightboxLabel }}</span>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasVideoModal }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeVideo }}" style="position:fixed;inset:0;z-index:320;background:rgba(3,4,6,.94);backdrop-filter:blur(8px);animation:fadeIn .2s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 22px">
+    <button onClick="{{ closeVideo }}" aria-label="Închide" style="position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    <div style="width:100%;max-width:920px">
+      <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid rgba(255,194,46,.25);background:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px),linear-gradient(135deg,#1b2026,#0a0d11);display:flex;align-items:center;justify-content:center">
+        <span style="width:74px;height:74px;border-radius:50%;background:rgba(255,194,46,.14);border:1px solid rgba(255,194,46,.5);display:flex;align-items:center;justify-content:center"><i data-lucide="play" style="width:32px;height:32px;color:#FFC22E"></i></span>
+        <span style="position:absolute;bottom:14px;left:16px;font-family:'JetBrains Mono';font-size:10px;color:rgba(255,255,255,.35)">[ player video — înlocuiește cu clipul real ]</span>
+      </div>
+      <h3 class="osw" style="margin-top:18px;font-weight:600;font-size:20px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ videoModalTitle }}</h3>
+    </div>
+  </div>
+</sc-if>
+
+<main style="position:relative;z-index:1">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;min-height:88vh;padding:172px 22px 60px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#15191e,#0a0d11)">
+    <video data-hero-video autoplay muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">
+      <source src="assets/home-hero.mp4" type="video/mp4" />
+    </video>
+    <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,11,.94) 0%,rgba(6,8,11,.62) 45%,rgba(6,8,11,.28) 100%),linear-gradient(0deg,rgba(6,8,11,.55),transparent 40%)"></div>
+    <div style="position:relative;z-index:2;max-width:1320px;margin:0 auto;width:100%">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(46px,8vw,104px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6);max-width:14ch">Trăiește adrenalina <span style="color:#FFC22E">jocului airsoft</span></h1>
+      <p style="margin-top:22px;font-size:clamp(16px,2vw,20px);color:#c5c8cf;max-width:46ch;line-height:1.5">Jocuri private, echipamente profesionale și evenimente tactice în toată România.</p>
+      <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:14px">
+        <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:15px 26px;border-radius:9px;text-decoration:none;box-shadow:0 14px 34px -14px rgba(255,194,46,.7)" style-hover="transform:translateY(-2px)">Vezi pachete<i data-lucide="arrow-right" style="width:18px;height:18px"></i></a>
+        <a href="#despre-noi" onClick="{{ goDespre }}" style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);color:#fff;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:15px 26px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)">Despre noi</a>
+      </div>
+      <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:920px">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:13px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(10,12,16,.5));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.07)" style-hover="border-color:rgba(255,194,46,.4)">
+            <span style="width:44px;height:44px;border-radius:11px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="{{ b.icon }}" style="width:21px;height:21px;color:#FFC22E"></i></span>
+            <span><span class="osw" style="display:block;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:#fff">{{ b.t }}</span><span style="font-size:13px;color:#9a9ea6">{{ b.d }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:80px 22px 30px">
+    <div style="text-align:center;margin-bottom:44px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(30px,4vw,46px);text-transform:uppercase;letter-spacing:.02em;color:#fff">Pachete Airsoft</h2>
+      <div style="margin:14px auto 0;width:64px;height:3px;background:#FFC22E;border-radius:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
+      <sc-for list="{{ packages }}" as="p" hint-placeholder-count="4">
+        <div style="position:relative;display:flex;flex-direction:column;border-radius:16px;background:linear-gradient(160deg,rgba(24,27,32,.7),rgba(11,13,17,.7));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);padding:28px 24px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:7px;white-space:nowrap">★ Popular</span>
+          </sc-if>
+          <h3 class="osw" style="font-weight:700;font-size:23px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ p.name }}</h3>
+          <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px"><span class="osw" style="font-weight:700;font-size:42px;color:#FFC22E;line-height:1">{{ p.price }}</span><span style="font-size:14px;color:#9a9ea6">RON / pers.</span></div>
+          <div style="margin:18px 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,194,46,.3),transparent)"></div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;flex:1">
+            <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="4">
+              <li style="display:flex;gap:10px;font-size:14.5px;color:#c5c8cf;line-height:1.4"><i data-lucide="check" style="width:17px;height:17px;color:#FFC22E;flex-shrink:0;margin-top:2px"></i>{{ it }}</li>
+            </sc-for>
+          </ul>
+          <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="margin-top:22px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:13px;border-radius:9px;text-decoration:none" style-hover="filter:brightness(1.08)">Vezi detalii</a>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:60px 22px">
+    <div style="{{ despreGrid }}" data-stack>
+      <div>
+        <h2 class="osw" style="font-weight:700;font-size:clamp(28px,3.6vw,42px);text-transform:uppercase;color:#fff;letter-spacing:.02em">Despre <span style="color:#FFC22E">Arena Lupilor</span></h2>
+        <div style="margin-top:16px;width:60px;height:3px;background:#FFC22E;border-radius:2px"></div>
+        <p style="margin-top:22px;color:#bcbfc6;font-size:16px;line-height:1.7">Arena Lupilor Airsoft Club a fost înființat în 2015 cu scopul de a populariza un sport prea puțin cunoscut în România – Airsoftul.</p>
+        <p style="margin-top:14px;color:#bcbfc6;font-size:16px;line-height:1.7">Promovăm fair-play-ul, spiritul de echipă și disciplina într-un mediu sigur și organizat.</p>
+        <p style="margin-top:14px;color:#bcbfc6;font-size:16px;line-height:1.7">Organizăm jocuri private, închirieri de echipamente și evenimente tactice în toată țara pentru pasionații de adrenalină și strategie.</p>
+        <a href="#despre-noi" onClick="{{ goDespre }}" style="margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)">Află mai multe despre noi<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:380px">
+        <div style="position:relative;border-radius:13px;overflow:hidden;grid-row:span 2;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.6),transparent 60%),url('assets/sniper-forest.jpg') center/cover no-repeat"><span style="position:absolute;bottom:10px;left:10px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;color:rgba(255,194,46,.45);text-transform:uppercase">sniper / pădure</span></div>
+        <div style="position:relative;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.62),transparent 62%),url('assets/urban-smoke.jpg') center/cover no-repeat"><span style="position:absolute;bottom:8px;left:10px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.7);text-transform:uppercase">asalt urban</span></div>
+        <div style="position:relative;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.62),transparent 62%),url('assets/team.jpg') center/cover no-repeat"><span style="position:absolute;bottom:8px;left:10px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.7);text-transform:uppercase">echipă</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:50px 22px">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(30px,4vw,46px);text-transform:uppercase;color:#fff;letter-spacing:.02em">Servicii</h2>
+      <div style="margin:14px auto 0;width:64px;height:3px;background:#FFC22E;border-radius:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+        <a href="{{ s.href }}" onClick="{{ s.go }}" style="text-decoration:none;display:flex;flex-direction:column;border-radius:14px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:24px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-4px);border-color:rgba(255,194,46,.45)">
+          <i data-lucide="{{ s.icon }}" style="width:30px;height:30px;color:#FFC22E"></i>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:17px;text-transform:uppercase;color:#fff;letter-spacing:.03em">{{ s.t }}</h3>
+          <p style="margin-top:9px;font-size:14px;color:#9a9ea6;line-height:1.5;flex:1">{{ s.d }}</p>
+          <span style="margin-top:16px;display:inline-flex;align-items:center;gap:7px;color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Detalii<i data-lucide="arrow-right" style="width:15px;height:15px"></i></span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:50px 22px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,106,44,.25);background:radial-gradient(100% 120% at 90% 50%,rgba(255,106,44,.18),transparent 55%),linear-gradient(120deg,#1a120c,#0a0d11 70%)">
+      <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:34px 36px">
+        <div style="width:88px;height:100px;flex-shrink:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,194,46,.3);background:linear-gradient(135deg,#2a1d12,#120d09);display:flex;align-items:center;justify-content:center"><i data-lucide="shield" style="width:34px;height:34px;color:#FF6A2C"></i></div>
+        <div style="flex:1;min-width:240px">
+          <h3 class="osw" style="font-weight:700;font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;line-height:.95;color:#fff">Massacres <span style="color:#FFC22E">International</span><br><span style="font-size:.6em;letter-spacing:.18em;color:#cfd2d8">MILSIM EVENT</span></h3>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:#cfd2d8">
+            <span style="display:inline-flex;align-items:center;gap:8px"><i data-lucide="calendar" style="width:16px;height:16px;color:#FFC22E"></i>3 – 6 Iulie 2026</span>
+            <span style="display:inline-flex;align-items:center;gap:8px"><i data-lucide="map-pin" style="width:16px;height:16px;color:#FFC22E"></i>Județul Vâlcea, Drăgășani</span>
+            <span style="display:inline-flex;align-items:center;gap:8px"><i data-lucide="globe" style="width:16px;height:16px;color:#FFC22E"></i>Eveniment de nivel internațional</span>
+          </div>
+        </div>
+        <a href="#massacres" onClick="{{ goMassacres }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;border-radius:9px;text-decoration:none;flex-shrink:0" style-hover="transform:translateY(-2px)">Află mai multe<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:50px 22px 90px">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(30px,4vw,46px);text-transform:uppercase;color:#fff;letter-spacing:.02em">Echipament</h2>
+      <div style="margin:14px auto 0;width:64px;height:3px;background:#FFC22E;border-radius:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+      <sc-for list="{{ equipHome }}" as="e" hint-placeholder-count="5">
+        <a href="#echipament" onClick="{{ goEchipament }}" style="text-decoration:none;position:relative;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.07);height:150px;display:flex;align-items:flex-end;transition:transform .2s,border-color .2s;background:#0c0f13" style-hover="transform:translateY(-4px);border-color:rgba(255,194,46,.45)">
+          <img src="{{ e.img }}" alt="{{ e.label }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" />
+          <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(6,8,11,.92),transparent 62%)"></div>
+          <span class="osw" style="position:relative;z-index:2;padding:14px;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#fff">{{ e.label }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDespreNoi }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:172px 22px 56px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.94),rgba(6,8,11,.5) 50%,rgba(6,8,11,.28)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Despre Noi</h1>
+      <p class="osw" style="margin-top:12px;font-weight:500;font-size:clamp(16px,2vw,22px);letter-spacing:.04em;text-transform:uppercase;color:#FFC22E">Pasiune. Strategie. Experiențe tactice.</p>
+      <div style="margin-top:22px;display:flex;align-items:center;gap:10px"><div style="width:46px;height:3px;background:#FFC22E;border-radius:2px"></div><i data-lucide="star" style="width:14px;height:14px;color:#FFC22E"></i><div style="width:120px;height:1px;background:linear-gradient(90deg,rgba(255,194,46,.5),transparent)"></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:64px 22px">
+    <div style="{{ despreGrid }}">
+      <div>
+        <span class="osw" style="font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#FFC22E">Cine suntem</span>
+        <h2 class="osw" style="margin-top:8px;font-weight:700;font-size:clamp(30px,4vw,46px);text-transform:uppercase;color:#fff;line-height:1">Despre <span style="color:#FFC22E">Arena Lupilor</span></h2>
+        <div style="margin-top:16px;width:60px;height:3px;background:#FFC22E;border-radius:2px"></div>
+        <p style="margin-top:24px;color:#bcbfc6;font-size:16px;line-height:1.75">Arena Lupilor Airsoft Club a fost înființat în 2015 cu scopul de a populariza și susține sportul airsoft în România.</p>
+        <p style="margin-top:14px;color:#bcbfc6;font-size:16px;line-height:1.75">Pentru noi, airsoftul este mai mult decât un joc – este o provocare care îți testează strategia, comunicarea și spiritul de echipă.</p>
+        <p style="margin-top:14px;color:#bcbfc6;font-size:16px;line-height:1.75">Organizăm jocuri private, închirieri de echipamente și evenimente tactice complete, oferind participanților tot ce au nevoie pentru o experiență sigură, realistă și memorabilă.</p>
+        <a href="#massacres" onClick="{{ goMassacres }}" style="margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Vezi evenimentele noastre<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;height:230px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.55),transparent 60%),url('assets/urban-dark.jpg') center/cover no-repeat"><span style="position:absolute;bottom:10px;left:12px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.7);text-transform:uppercase">echipă · asalt urban</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;height:130px">
+          <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.5),transparent 62%),url('assets/sniper-ghillie2.jpg') center/cover no-repeat"><span style="position:absolute;bottom:7px;left:8px;font-family:'JetBrains Mono';font-size:8px;color:rgba(255,255,255,.6)">camuflaj</span></div>
+          <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.5),transparent 62%),url('assets/operator-portrait.jpg') center/cover no-repeat"><span style="position:absolute;bottom:7px;left:8px;font-family:'JetBrains Mono';font-size:8px;color:rgba(255,255,255,.6)">misiune</span></div>
+          <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.5),transparent 62%),url('assets/cqb-night.jpg') center/cover no-repeat"><span style="position:absolute;bottom:7px;left:8px;font-family:'JetBrains Mono';font-size:8px;color:rgba(255,255,255,.6)">CQB</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:40px 22px">
+    <div style="text-align:center;margin-bottom:42px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(28px,4vw,44px);text-transform:uppercase;color:#fff">Valorile Noastre</h2>
+      <div style="margin:14px auto 0;width:64px;height:3px;background:#FFC22E;border-radius:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:15px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:30px 22px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <span style="width:66px;height:66px;border-radius:50%;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ v.icon }}" style="width:30px;height:30px;color:#FFC22E"></i></span>
+          <h3 class="osw" style="margin-top:18px;font-weight:600;font-size:19px;text-transform:uppercase;color:#fff;letter-spacing:.03em">{{ v.t }}</h3>
+          <div style="margin:12px 0;width:30px;height:2px;background:rgba(255,194,46,.5)"></div>
+          <p style="font-size:14px;color:#9a9ea6;line-height:1.6">{{ v.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:40px 22px">
+    <div style="border-radius:16px;background:radial-gradient(120% 140% at 50% 0%,rgba(255,194,46,.06),transparent 60%),linear-gradient(160deg,rgba(24,27,32,.7),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);padding:42px 28px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;align-items:center">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:18px;justify-content:center">
+            <i data-lucide="{{ st.icon }}" style="width:42px;height:42px;color:#FFC22E;flex-shrink:0"></i>
+            <div>
+              <sc-if value="{{ st.pre }}" hint-placeholder-val="{{ false }}"><span class="osw" style="display:block;font-weight:500;font-size:12px;letter-spacing:.2em;color:#9a9ea6">{{ st.pre }}</span></sc-if>
+              <span class="osw" style="display:block;font-weight:700;font-size:46px;line-height:.9;color:#FFC22E">{{ st.n }}</span>
+              <span style="display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#c5c8cf;margin-top:4px">{{ st.l }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:40px 22px 90px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,194,46,.2);background:radial-gradient(110% 130% at 88% 50%,rgba(255,140,40,.16),transparent 55%),linear-gradient(120deg,#15120c,#0a0d11 65%);padding:46px 36px">
+      <h3 class="osw" style="font-weight:700;font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;color:#fff;line-height:1.05">Ești pregătit pentru <span style="color:#FFC22E">următoarea misiune?</span></h3>
+      <p style="margin-top:14px;color:#c5c8cf;font-size:16px;max-width:60ch;line-height:1.6">Rezervă un joc sau contactează echipa Arena Lupilor și hai să trăim împreună experiențe tactice de neuitat!</p>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px">
+        <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Rezervă un joc<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+        <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);color:#fff;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)">Contactează echipa<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:172px 22px 56px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.94),rgba(6,8,11,.5) 50%,rgba(6,8,11,.28)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Contact</h1>
+      <div style="margin-top:18px;width:46px;height:3px;background:#FFC22E;border-radius:2px"></div>
+      <p style="margin-top:18px;font-size:clamp(15px,1.8vw,18px);color:#c5c8cf;max-width:52ch;line-height:1.55">Suntem aici pentru tine. Ai o întrebare, dorești o colaborare sau vrei mai multe detalii? Echipa Arena Lupilor îți stă la dispoziție.</p>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:54px 22px">
+    <div style="{{ contactGrid }}">
+      <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.7),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);padding:34px 30px">
+        <h2 class="osw" style="text-align:center;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#fff">Informații de contact</h2>
+        <div style="margin:14px auto 26px;display:flex;align-items:center;justify-content:center;gap:8px"><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div><i data-lucide="star" style="width:12px;height:12px;color:#FFC22E"></i><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div></div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <a href="tel:0723773563" style="display:flex;align-items:center;gap:16px;text-decoration:none">
+            <span style="width:48px;height:48px;border-radius:12px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="phone" style="width:21px;height:21px;color:#FFC22E"></i></span>
+            <span><span class="osw" style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9ea6">Telefon</span><span style="display:block;font-size:16px;color:#FFC22E;font-weight:600">0723 773 563</span></span>
+          </a>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span style="width:48px;height:48px;border-radius:12px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="user" style="width:21px;height:21px;color:#FFC22E"></i></span>
+            <span><span class="osw" style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9ea6">Persoană de contact</span><span style="display:block;font-size:16px;color:#e8e9ec;font-weight:600">Cătălin Nedelcu</span></span>
+          </div>
+          <a href="mailto:catalincatevolution@gmail.com" style="display:flex;align-items:center;gap:16px;text-decoration:none">
+            <span style="width:48px;height:48px;border-radius:12px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="mail" style="width:21px;height:21px;color:#FFC22E"></i></span>
+            <span style="min-width:0"><span class="osw" style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9ea6">E-mail</span><span style="display:block;font-size:15px;color:#FFC22E;font-weight:600;word-break:break-all">catalincatevolution@gmail.com</span></span>
+          </a>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span style="width:48px;height:48px;border-radius:12px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="clock" style="width:21px;height:21px;color:#FFC22E"></i></span>
+            <span><span class="osw" style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9ea6">Program</span><span style="display:block;font-size:16px;color:#e8e9ec;font-weight:600">Luni – Duminică 09 – 20</span></span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px">
+            <span style="width:48px;height:48px;border-radius:12px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="map-pin" style="width:21px;height:21px;color:#FFC22E"></i></span>
+            <span><span class="osw" style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9ea6">Adresă</span><span style="display:block;font-size:16px;color:#e8e9ec;font-weight:600">Str. Scheiul de Jos nr. 7,<br>Sector 2, București</span></span>
+          </div>
+        </div>
+        <div style="margin:26px 0 18px;display:flex;align-items:center;justify-content:center;gap:10px"><div style="flex:1;height:1px;background:rgba(255,255,255,.08)"></div><span class="osw" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9a9ea6">Urmărește-ne</span><div style="flex:1;height:1px;background:rgba(255,255,255,.08)"></div></div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="#" style="display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#cfd2d8;font-size:14px" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="instagram" style="width:18px;height:18px;color:#FFC22E"></i>Instagram</a>
+          <a href="#" style="display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#cfd2d8;font-size:14px" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="facebook" style="width:18px;height:18px;color:#FFC22E"></i>Facebook</a>
+          <a href="#" style="display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#cfd2d8;font-size:14px" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="youtube" style="width:19px;height:19px;color:#FFC22E"></i>YouTube</a>
+        </div>
+      </div>
+
+      <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.7),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);padding:34px 30px">
+        <h2 class="osw" style="text-align:center;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#fff">Trimite-ne un mesaj</h2>
+        <div style="margin:14px auto 26px;display:flex;align-items:center;justify-content:center;gap:8px"><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div><i data-lucide="star" style="width:12px;height:12px;color:#FFC22E"></i><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div></div>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 16px">
+            <span style="width:72px;height:72px;border-radius:50%;background:rgba(46,180,110,.12);border:1px solid rgba(46,180,110,.4);display:flex;align-items:center;justify-content:center"><i data-lucide="check" style="width:34px;height:34px;color:#34d07f"></i></span>
+            <h3 class="osw" style="margin-top:18px;font-weight:600;font-size:21px;text-transform:uppercase;color:#fff">Mesaj trimis!</h3>
+            <p style="margin-top:10px;color:#9a9ea6;font-size:15px;max-width:36ch">Îți mulțumim! Echipa Arena Lupilor te va contacta în cel mai scurt timp.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitContact }}" style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px" data-formrow>
+            <div><input name="nume" value="{{ form.nume }}" onInput="{{ onField }}" placeholder="Nume" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none" style-focus="border-color:rgba(255,194,46,.6)" /><sc-if value="{{ errors.nume }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:6px;font-size:12.5px;color:#ff6b6b">{{ errors.nume }}</span></sc-if></div>
+            <div><input name="email" value="{{ form.email }}" onInput="{{ onField }}" placeholder="E-mail" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none" style-focus="border-color:rgba(255,194,46,.6)" /><sc-if value="{{ errors.email }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:6px;font-size:12.5px;color:#ff6b6b">{{ errors.email }}</span></sc-if></div>
+          </div>
+          <input name="telefon" value="{{ form.telefon }}" onInput="{{ onField }}" placeholder="Telefon" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none" style-focus="border-color:rgba(255,194,46,.6)" />
+          <div><textarea name="mesaj" value="{{ form.mesaj }}" onInput="{{ onField }}" placeholder="Mesajul tău" rows="6" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none;resize:vertical;min-height:150px" style-focus="border-color:rgba(255,194,46,.6)"></textarea><sc-if value="{{ errors.mesaj }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:6px;font-size:12.5px;color:#ff6b6b">{{ errors.mesaj }}</span></sc-if></div>
+          <button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:16px;border:none;border-radius:11px;cursor:pointer" style-hover="filter:brightness(1.07)"><i data-lucide="send" style="width:19px;height:19px"></i>Trimite</button>
+          <p style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7e86"><i data-lucide="lock" style="width:14px;height:14px"></i>Datele tale sunt în siguranță. Nu vom distribui informațiile tale către terți.</p>
+        </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:20px 22px">
+    <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.08);padding:30px">
+      <h2 class="osw" style="text-align:center;font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:#fff">Locația noastră</h2>
+      <div style="margin:12px auto 24px;display:flex;align-items:center;justify-content:center;gap:8px"><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div><i data-lucide="star" style="width:12px;height:12px;color:#FFC22E"></i><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div></div>
+      <div style="position:relative;height:340px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(0deg,rgba(6,8,11,.4),rgba(6,8,11,.4)),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 64px),linear-gradient(135deg,#141821,#0c0f15)">
+        <span style="position:absolute;top:52%;left:48%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center"><span style="width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(180deg,#FFC93B,#F0A810);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -6px rgba(255,194,46,.7)"><i data-lucide="paw-print" style="width:18px;height:18px;color:#0a0a0a;transform:rotate(45deg)"></i></span></span>
+        <div style="position:absolute;top:30px;left:30px;background:rgba(10,12,16,.92);border:1px solid rgba(255,194,46,.3);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:78%">
+          <span style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1c1f24,#0a0c0f);border:2px solid #FFC22E;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="paw-print" style="width:20px;height:20px;color:#FFC22E"></i></span>
+          <span><span class="osw" style="display:block;font-weight:600;font-size:15px;color:#fff;text-transform:uppercase;letter-spacing:.02em">Arena Lupilor Airsoft</span><span style="display:block;font-size:13px;color:#9a9ea6">Str. Scheiul de Jos nr. 7, Sector 2, București</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px 90px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,194,46,.2);background:radial-gradient(110% 130% at 88% 50%,rgba(255,140,40,.16),transparent 55%),linear-gradient(120deg,#15120c,#0a0d11 65%);padding:34px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+      <span style="width:62px;height:62px;border-radius:14px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="handshake" style="width:30px;height:30px;color:#FFC22E"></i></span>
+      <div style="flex:1;min-width:240px">
+        <h3 class="osw" style="font-weight:700;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#fff">Colaborăm pentru comunitate</h3>
+        <p style="margin-top:8px;color:#c5c8cf;font-size:15px;line-height:1.5">Ai un proiect, vrei să devii partener sau sponsor? Scrie-ne și construim împreună experiențe memorabile.</p>
+      </div>
+      <a href="mailto:catalincatevolution@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 24px;border-radius:9px;text-decoration:none;flex-shrink:0" style-hover="transform:translateY(-2px)">Hai să colaborăm<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDespreAirsoft }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 60px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.55) 50%,rgba(6,8,11,.35)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(38px,6.5vw,78px);line-height:.95;text-transform:uppercase;color:#fff">Despre <span style="color:#FFC22E">Airsoft</span></h1>
+      <h2 class="osw" style="margin-top:4px;font-weight:500;font-size:clamp(20px,3vw,34px);text-transform:uppercase;letter-spacing:.02em;color:#e8e9ec">Ce este airsoftul?</h2>
+      <p style="margin-top:22px;font-size:clamp(16px,2vw,20px);color:#c5c8cf;max-width:60ch;line-height:1.6">Airsoftul este un sport în care jucătorii simulează conflicte armate sau misiuni militare folosind replici realiste care lansează bile din plastic de 6 mm, echipament specific și tactici reale.</p>
+      <p style="margin-top:16px;font-size:clamp(16px,2vw,20px);color:#e8e9ec;max-width:60ch;line-height:1.6">Este un joc bazat pe <span style="color:#FFC22E;font-weight:600">obiective, lucru în echipă și fairplay.</span></p>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:56px 22px">
+    <div style="{{ despreGrid }}">
+      <div>
+        <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3vw,34px);text-transform:uppercase;color:#fff">Airsoftul, pe scurt</h2>
+        <div style="margin-top:14px;width:54px;height:3px;background:#FFC22E;border-radius:2px"></div>
+        <p style="margin-top:22px;color:#bcbfc6;font-size:16px;line-height:1.75">Airsoftul este o activitate recreativ-sportivă în care participanții folosesc replici realiste ale armelor reale, care lansează bile biodegradabile din plastic de 6 mm.</p>
+        <p style="margin-top:14px;color:#bcbfc6;font-size:16px;line-height:1.75">Misiunile sunt inspirate din scenarii militare, unde echipele colaborează pentru a îndeplini obiective precise în timp limitat.</p>
+        <p style="margin-top:14px;color:#bcbfc6;font-size:16px;line-height:1.75">Succesul depinde de strategie, comunicare, disciplină și respectarea regulilor.</p>
+        <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Vezi pachete airsoft<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+      <div style="border-left:1px solid rgba(255,255,255,.08);padding-left:34px" data-leftborder>
+        <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3vw,34px);text-transform:uppercase;color:#fff">Principiile Noastre</h2>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:20px">
+          <sc-for list="{{ principles }}" as="pr" hint-placeholder-count="4">
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <span style="width:46px;height:46px;border-radius:11px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="{{ pr.icon }}" style="width:22px;height:22px;color:#FFC22E"></i></span>
+              <p style="font-size:16px;color:#c5c8cf;line-height:1.5;padding-top:4px"><span class="osw" style="font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#fff">{{ pr.t }}</span> – {{ pr.d }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px">
+      <sc-for list="{{ airsoftCards }}" as="c" hint-placeholder-count="6">
+        <div style="border-radius:15px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:28px 24px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <i data-lucide="{{ c.icon }}" style="width:32px;height:32px;color:#FFC22E"></i>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:19px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ c.t }}</h3>
+          <p style="margin-top:10px;font-size:14.5px;color:#9a9ea6;line-height:1.6">{{ c.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:54px 22px">
+    <div style="text-align:center;margin-bottom:14px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(28px,4vw,44px);text-transform:uppercase;color:#fff">De ce să încerci airsoftul?</h2>
+      <div style="margin:14px auto 0;width:64px;height:3px;background:#FFC22E;border-radius:2px"></div>
+    </div>
+    <div style="margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+      <sc-for list="{{ whyAirsoft }}" as="w" hint-placeholder-count="6">
+        <div style="text-align:center;padding:24px 16px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)" style-hover="border-color:rgba(255,194,46,.4)">
+          <i data-lucide="{{ w.icon }}" style="width:30px;height:30px;color:#FFC22E"></i>
+          <h3 class="osw" style="margin-top:12px;font-weight:600;font-size:16px;text-transform:uppercase;color:#fff;letter-spacing:.03em">{{ w.t }}</h3>
+          <p style="margin-top:8px;font-size:13px;color:#9a9ea6;line-height:1.55">{{ w.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:20px 22px 80px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+      <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="text-decoration:none;position:relative;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(0deg,rgba(6,8,11,.95),rgba(6,8,11,.45) 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px),linear-gradient(135deg,#1b2026,#0a0d11)" style-hover="border-color:rgba(255,194,46,.45)">
+        <i data-lucide="package" style="width:30px;height:30px;color:#FFC22E;position:absolute;top:24px;left:26px"></i>
+        <h3 class="osw" style="font-weight:700;font-size:22px;text-transform:uppercase;color:#fff">Pachete Airsoft</h3>
+        <p style="margin-top:8px;font-size:14px;color:#c5c8cf;line-height:1.5">Descoperă pachetele noastre de joc pentru începători și jucători experimentați.</p>
+        <span style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Vezi pachete<i data-lucide="arrow-right" style="width:15px;height:15px"></i></span>
+      </a>
+      <a href="#tipuri-de-joc" onClick="{{ goTipuri }}" style="text-decoration:none;position:relative;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(0deg,rgba(6,8,11,.95),rgba(6,8,11,.45) 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px),linear-gradient(135deg,#1b2026,#0a0d11)" style-hover="border-color:rgba(255,194,46,.45)">
+        <i data-lucide="crosshair" style="width:30px;height:30px;color:#FFC22E;position:absolute;top:24px;left:26px"></i>
+        <h3 class="osw" style="font-weight:700;font-size:22px;text-transform:uppercase;color:#fff">Tipuri de Joc</h3>
+        <p style="margin-top:8px;font-size:14px;color:#c5c8cf;line-height:1.5">Află despre modurile de joc, scenariile și misiunile disponibile.</p>
+        <span style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Vezi tipuri de joc<i data-lucide="arrow-right" style="width:15px;height:15px"></i></span>
+      </a>
+      <a href="#reguli" onClick="{{ goReguli }}" style="text-decoration:none;position:relative;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(0deg,rgba(6,8,11,.95),rgba(6,8,11,.45) 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px),linear-gradient(135deg,#1b2026,#0a0d11)" style-hover="border-color:rgba(255,194,46,.45)">
+        <i data-lucide="shield-alert" style="width:30px;height:30px;color:#FFC22E;position:absolute;top:24px;left:26px"></i>
+        <h3 class="osw" style="font-weight:700;font-size:22px;text-transform:uppercase;color:#fff">Reguli de siguranță</h3>
+        <p style="margin-top:8px;font-size:14px;color:#c5c8cf;line-height:1.5">Citește regulile esențiale pentru un joc sigur și responsabil.</p>
+        <span style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Vezi reguli<i data-lucide="arrow-right" style="width:15px;height:15px"></i></span>
+      </a>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPachete }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:166px 22px 46px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(44px,8vw,96px);line-height:.9;text-transform:uppercase;color:#fff">Pachete<br><span style="color:#FFC22E">Airsoft</span></h1>
+      <p style="margin-top:18px;font-size:clamp(16px,2vw,20px);color:#c5c8cf">Alege experiența care ți se potrivește.</p>
+      <div style="margin-top:20px;display:flex;align-items:center;gap:10px"><div style="width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,194,46,.6))"></div><i data-lucide="star" style="width:14px;height:14px;color:#FFC22E"></i><div style="width:80px;height:1px;background:linear-gradient(90deg,rgba(255,194,46,.6),transparent)"></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+      <sc-for list="{{ packages }}" as="p" hint-placeholder-count="4">
+        <div style="position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,rgba(24,27,32,.7),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);transition:transform .2s,border-color .2s" style-hover="transform:translateY(-6px);border-color:rgba(255,194,46,.45)">
+          <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:2;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:6px;white-space:nowrap">★ Popular</span>
+          </sc-if>
+          <div style="position:relative;height:160px;overflow:hidden;background:#0c0f13">
+            <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+            <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,13,17,.92),transparent 72%)"></div>
+          </div>
+          <div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1">
+            <h3 class="osw" style="font-weight:700;font-size:21px;text-transform:uppercase;color:#fff">{{ p.name }}</h3>
+            <div style="margin-top:6px;display:flex;align-items:baseline;gap:5px"><span class="osw" style="font-weight:700;font-size:38px;color:#FFC22E;line-height:1">{{ p.price }}</span><span style="font-size:13px;color:#9a9ea6">RON / pers.</span></div>
+            <div style="margin:16px 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,194,46,.3),transparent)"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;flex:1">
+              <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="4">
+                <li style="display:flex;gap:9px;font-size:14px;color:#c5c8cf;line-height:1.4"><i data-lucide="check" style="width:16px;height:16px;color:#FFC22E;flex-shrink:0;margin-top:2px"></i>{{ it }}</li>
+              </sc-for>
+            </ul>
+            <a href="#contact" onClick="{{ goContact }}" style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:13px;border-radius:9px;text-decoration:none" style-hover="filter:brightness(1.08)">Vezi detalii</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:50px 22px 20px">
+    <div style="text-align:center;margin-bottom:34px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;color:#fff">De ce să alegi pachetele Arena Lupilor?</h2>
+      <div style="margin:14px auto 0;width:64px;height:3px;background:#FFC22E;border-radius:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+      <div style="text-align:center;padding:22px 14px"><i data-lucide="shield-check" style="width:30px;height:30px;color:#FFC22E"></i><h3 class="osw" style="margin-top:12px;font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em">Echipamente de înaltă calitate</h3><p style="margin-top:8px;font-size:13px;color:#9a9ea6;line-height:1.5">Selectate pentru siguranță și performanță</p></div>
+      <div style="text-align:center;padding:22px 14px"><i data-lucide="user-check" style="width:30px;height:30px;color:#FFC22E"></i><h3 class="osw" style="margin-top:12px;font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em">Instructori experimentați</h3><p style="margin-top:8px;font-size:13px;color:#9a9ea6;line-height:1.5">Echipați, dedicați și mereu alături de tine</p></div>
+      <div style="text-align:center;padding:22px 14px"><i data-lucide="trees" style="width:30px;height:30px;color:#FFC22E"></i><h3 class="osw" style="margin-top:12px;font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em">Scenarii realiste și dinamice</h3><p style="margin-top:8px;font-size:13px;color:#9a9ea6;line-height:1.5">Adrenalină pură în Arena Lupilor</p></div>
+      <div style="text-align:center;padding:22px 14px"><i data-lucide="users" style="width:30px;height:30px;color:#FFC22E"></i><h3 class="osw" style="margin-top:12px;font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em">Pentru toate nivelurile</h3><p style="margin-top:8px;font-size:13px;color:#9a9ea6;line-height:1.5">Începători sau veterani, toți se distrează</p></div>
+      <div style="text-align:center;padding:22px 14px"><i data-lucide="calendar-check" style="width:30px;height:30px;color:#FFC22E"></i><h3 class="osw" style="margin-top:12px;font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em">Rezervare ușoară, flexibilitate totală</h3><p style="margin-top:8px;font-size:13px;color:#9a9ea6;line-height:1.5">Rezervi rapid și modifici fără griji</p></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px 80px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,106,44,.25);background:radial-gradient(100% 120% at 90% 50%,rgba(255,106,44,.18),transparent 55%),linear-gradient(120deg,#1a120c,#0a0d11 70%);display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:32px 34px">
+      <div style="width:84px;height:96px;flex-shrink:0;border-radius:10px;border:1px solid rgba(255,194,46,.3);background:linear-gradient(135deg,#2a1d12,#120d09);display:flex;align-items:center;justify-content:center"><i data-lucide="shield" style="width:34px;height:34px;color:#FF6A2C"></i></div>
+      <div style="flex:1;min-width:240px">
+        <h3 class="osw" style="font-weight:700;font-size:clamp(24px,3.2vw,34px);text-transform:uppercase;line-height:.95;color:#fff">Massacres <span style="color:#FFC22E">International MILSIM Event</span></h3>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#cfd2d8">
+          <span style="display:inline-flex;align-items:center;gap:8px"><i data-lucide="calendar" style="width:16px;height:16px;color:#FFC22E"></i>3 – 6 Iulie 2026</span>
+          <span style="display:inline-flex;align-items:center;gap:8px"><i data-lucide="map-pin" style="width:16px;height:16px;color:#FFC22E"></i>Județul Vâlcea, Drăgășani</span>
+          <span style="display:inline-flex;align-items:center;gap:8px"><i data-lucide="globe" style="width:16px;height:16px;color:#FFC22E"></i>Nivel internațional</span>
+        </div>
+      </div>
+      <a href="#massacres" onClick="{{ goMassacres }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 24px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Află mai multe<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTipuri }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 50px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Tipuri de Joc</h1>
+      <div style="margin-top:16px;width:54px;height:3px;background:#FFC22E;border-radius:2px"></div>
+      <p style="margin-top:18px;font-size:clamp(15px,1.9vw,19px);color:#c5c8cf;max-width:56ch;line-height:1.55">La Arena Lupilor, fiecare misiune este diferită. Descoperă scenarii variate, concepute pentru toate stilurile de joc și nivelurile de experiență.</p>
+      <div style="margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:1000px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><i data-lucide="map" style="width:24px;height:24px;color:#FFC22E;flex-shrink:0"></i><span><span class="osw" style="display:block;font-weight:600;font-size:13px;text-transform:uppercase;color:#fff">Scenarii variate</span><span style="font-size:12px;color:#9a9ea6">Strategie, acțiune, adrenalină</span></span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><i data-lucide="shield" style="width:24px;height:24px;color:#FFC22E;flex-shrink:0"></i><span><span class="osw" style="display:block;font-weight:600;font-size:13px;text-transform:uppercase;color:#fff">Pentru toți</span><span style="font-size:12px;color:#9a9ea6">Începători sau veterani</span></span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><i data-lucide="users" style="width:24px;height:24px;color:#FFC22E;flex-shrink:0"></i><span><span class="osw" style="display:block;font-weight:600;font-size:13px;text-transform:uppercase;color:#fff">Echipe echilibrate</span><span style="font-size:12px;color:#9a9ea6">Distracție și fair-play</span></span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><i data-lucide="crosshair" style="width:24px;height:24px;color:#FFC22E;flex-shrink:0"></i><span><span class="osw" style="display:block;font-weight:600;font-size:13px;text-transform:uppercase;color:#fff">Experiențe unice</span><span style="font-size:12px;color:#9a9ea6">În aer liber, în siguranță</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:20px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px" data-gamegrid>
+      <sc-for list="{{ gameTypes }}" as="g" hint-placeholder-count="7">
+        <div style="display:flex;flex-wrap:wrap;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));transition:transform .2s,border-color .2s;min-height:200px" style-hover="transform:translateY(-4px);border-color:rgba(255,194,46,.45)">
+          <div style="flex:1 1 170px;min-height:160px;position:relative;overflow:hidden;background:#0c0f13"><img src="{{ g.img }}" alt="{{ g.t }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,17,.2),rgba(11,13,17,.5))"></div></div>
+          <div style="padding:22px 22px;display:flex;flex-direction:column;flex:1 1 240px">
+            <span class="osw" style="font-weight:700;font-size:38px;line-height:.8;color:#FFC22E">{{ g.n }}</span>
+            <h3 class="osw" style="margin-top:8px;font-weight:600;font-size:19px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ g.t }}</h3>
+            <p style="margin-top:10px;font-size:13.5px;color:#9a9ea6;line-height:1.55;flex:1">{{ g.d }}</p>
+            <i data-lucide="{{ g.icon }}" style="width:22px;height:22px;color:rgba(255,194,46,.6);margin-top:14px"></i>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:40px 22px 80px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,194,46,.2);text-align:center;background:radial-gradient(120% 140% at 50% 0%,rgba(255,140,40,.16),transparent 60%),linear-gradient(160deg,#15120c,#0a0d11);padding:48px 28px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(26px,4vw,42px);text-transform:uppercase;color:#fff;line-height:1.05">Alege modul de joc și trăiește adrenalina!</h2>
+      <p style="margin-top:14px;color:#c5c8cf;font-size:16px;max-width:60ch;margin-left:auto;margin-right:auto;line-height:1.5">Rezervă un joc privat cu prietenii sau explorează pachetele Arena Lupilor.</p>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+        <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Rezervă joc privat<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+        <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);color:#fff;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)">Vezi pachete airsoft<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReguli }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:172px 22px 50px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(34px,5.5vw,68px);line-height:.98;text-transform:uppercase;color:#fff">Reguli de siguranță <span style="color:#FFC22E">și de joc</span></h1>
+      <div style="margin-top:16px;width:54px;height:3px;background:#FFC22E;border-radius:2px"></div>
+      <p style="margin-top:18px;font-size:clamp(15px,1.9vw,19px);color:#c5c8cf;max-width:58ch;line-height:1.55">Siguranța și fairplay-ul sunt fundamentul fiecărui joc. Citește cu atenție regulile înainte de a intra pe teren.</p>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:14px">
+      <div style="display:flex;gap:14px;align-items:flex-start;border-radius:14px;background:linear-gradient(160deg,rgba(40,30,12,.5),rgba(11,13,17,.6));border:1px solid rgba(255,194,46,.22);padding:22px"><i data-lucide="eye" style="width:26px;height:26px;color:#FFC22E;flex-shrink:0"></i><div><h3 class="osw" style="font-weight:600;font-size:16px;text-transform:uppercase;color:#fff">Protecția ochilor</h3><p style="margin-top:6px;font-size:13.5px;color:#9a9ea6;line-height:1.5">Obligatorie pe tot parcursul jocului, fără excepții.</p></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;border-radius:14px;background:linear-gradient(160deg,rgba(40,30,12,.5),rgba(11,13,17,.6));border:1px solid rgba(255,194,46,.22);padding:22px"><i data-lucide="hand" style="width:26px;height:26px;color:#FFC22E;flex-shrink:0"></i><div><h3 class="osw" style="font-weight:600;font-size:16px;text-transform:uppercase;color:#fff">Recunoaște lovitura</h3><p style="margin-top:6px;font-size:13.5px;color:#9a9ea6;line-height:1.5">Anunță „HIT!" și ridică mâna. Fairplay înainte de toate.</p></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;border-radius:14px;background:linear-gradient(160deg,rgba(40,30,12,.5),rgba(11,13,17,.6));border:1px solid rgba(255,194,46,.22);padding:22px"><i data-lucide="ban" style="width:26px;height:26px;color:#FFC22E;flex-shrink:0"></i><div><h3 class="osw" style="font-weight:600;font-size:16px;text-transform:uppercase;color:#fff">Fără blind fire</h3><p style="margin-top:6px;font-size:13.5px;color:#9a9ea6;line-height:1.5">Nu tragi fără să privești în direcția țintei.</p></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:980px;margin:0 auto;padding:20px 22px 30px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ reguliData }}" as="rg" hint-placeholder-count="7">
+        <div style="border-radius:14px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.08);overflow:hidden">
+          <button onClick="{{ rg.toggle }}" style="width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;background:transparent;border:none;cursor:pointer;text-align:left">
+            <span class="osw" style="font-weight:700;font-size:20px;color:rgba(255,194,46,.6);flex-shrink:0;min-width:32px">{{ rg.num }}</span>
+            <span class="osw" style="flex:1;font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:#fff">{{ rg.t }}</span>
+            <i data-lucide="chevron-down" style="{{ rg.chevStyle }}"></i>
+          </button>
+          <sc-if value="{{ rg.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 22px 22px 70px"><p style="font-size:15px;color:#bcbfc6;line-height:1.65">{{ rg.d }}</p></div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px 80px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,194,46,.2);text-align:center;background:radial-gradient(120% 140% at 50% 0%,rgba(255,140,40,.14),transparent 60%),linear-gradient(160deg,#15120c,#0a0d11);padding:42px 28px">
+      <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;color:#fff">Ai întrebări despre reguli?</h2>
+      <p style="margin-top:12px;color:#c5c8cf;font-size:16px;max-width:54ch;margin:12px auto 0;line-height:1.5">Contactează echipa Arena Lupilor sau rezervă un joc privat pentru detalii complete.</p>
+      <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+        <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Contactează-ne<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+        <a href="#pachete-airsoft" onClick="{{ goPachete }}" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);color:#fff;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)">Vezi pachete<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMassacres }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;min-height:78vh;padding:166px 22px 56px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.94),rgba(6,8,11,.55) 50%,rgba(20,10,4,.5)),radial-gradient(90% 120% at 80% 40%,rgba(255,106,44,.18),transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#1a120c,#0a0d11)">
+    <div style="position:relative;max-width:1320px;margin:0 auto;width:100%;display:flex;align-items:center;gap:34px;flex-wrap:wrap">
+      <div style="width:150px;height:172px;flex-shrink:0;border-radius:14px;border:1px solid rgba(255,194,46,.35);background:linear-gradient(135deg,#2a1d12,#120d09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><i data-lucide="shield" style="width:54px;height:54px;color:#FF6A2C"></i><span class="osw" style="font-weight:700;font-size:13px;letter-spacing:.1em;color:#FFC22E">MASSACRES</span></div>
+      <div style="flex:1;min-width:280px">
+        <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,84px);line-height:.86;text-transform:uppercase;color:#fff">Massacres<br><span style="color:#FFC22E">International</span><br><span style="font-size:.66em">MILSIM Event <span style="color:#FFC22E">2026</span></span></h1>
+        <p class="osw" style="margin-top:16px;font-weight:500;font-size:clamp(14px,1.8vw,18px);letter-spacing:.14em;text-transform:uppercase;color:#cfd2d8">Realism. Strategie. Coordonare. Sacrificiu.</p>
+        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px">
+          <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)"><i data-lucide="user-plus" style="width:18px;height:18px"></i>Înscrie-te</a>
+          <a href="#massacres" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);color:#fff;font-family:'Oswald';font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)">Vezi detalii<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:54px 22px">
+    <div style="border-radius:18px;background:radial-gradient(120% 130% at 50% 0%,rgba(255,194,46,.05),transparent 55%),linear-gradient(160deg,rgba(22,25,30,.65),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);padding:34px 30px">
+      <div style="{{ despreGrid }}">
+        <div style="position:relative;min-height:320px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.55),transparent 60%),url('assets/forest-player.jpg') center/cover no-repeat"><span style="position:absolute;bottom:10px;left:12px;font-family:'JetBrains Mono';font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase">coloană · misiune MILSIM</span></div>
+        <div>
+          <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.2vw,36px);text-transform:uppercase;color:#fff;line-height:1.04">Arena Lupilor – organizatorul tău <span style="color:#FFC22E">de experiențe MILSIM</span></h2>
+          <p style="margin-top:16px;color:#bcbfc6;font-size:15.5px;line-height:1.7">MaSSaCreS International – MILSIM Event este mai mult decât un joc. Este o experiență totală, creată pentru pasionații de realism militar, strategie și lucru în echipă.</p>
+          <p style="margin-top:12px;color:#bcbfc6;font-size:15.5px;line-height:1.7">Te provocăm să depășești limitele, să gândești tactic, să comunici eficient și să iei decizii care contează.</p>
+          <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px">
+            <sc-for list="{{ massacresFeatures }}" as="mf" hint-placeholder-count="5">
+              <div style="text-align:center"><i data-lucide="{{ mf.icon }}" style="width:26px;height:26px;color:#FFC22E"></i><h4 class="osw" style="margin-top:8px;font-weight:600;font-size:13px;text-transform:uppercase;color:#fff;letter-spacing:.04em">{{ mf.t }}</h4><p style="margin-top:5px;font-size:11.5px;color:#9a9ea6;line-height:1.45">{{ mf.d }}</p></div>
+            </sc-for>
+          </div>
+          <p class="osw" style="margin-top:24px;font-weight:600;font-size:16px;letter-spacing:.02em;color:#FFC22E">MaSSaCreS 2026 – experiența care te definește.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:20px 22px">
+    <div style="border-radius:18px;background:linear-gradient(160deg,rgba(22,25,30,.65),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);padding:34px 30px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><i data-lucide="map-pin" style="width:26px;height:26px;color:#FFC22E"></i><h2 class="osw" style="font-weight:700;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#fff">Locația evenimentului</h2></div>
+      <div style="{{ despreGrid }}">
+        <div>
+          <h3 class="osw" style="margin-top:10px;font-weight:700;font-size:26px;text-transform:uppercase;color:#FFC22E">Județul Vâlcea</h3>
+          <p class="osw" style="margin-top:8px;font-weight:500;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:#e8e9ec;line-height:1.4">Zona orașului Drăgășani<br>Comunele Lungești și Mădulari<br>Sat Carcadiești</p>
+          <p style="margin-top:18px;color:#bcbfc6;font-size:15px;line-height:1.7">Un teren vast, variat și provocator, care oferă cadrul perfect pentru misiuni realiste și dinamice.</p>
+          <p style="margin-top:10px;color:#bcbfc6;font-size:15px;line-height:1.7">Păduri dese, teren deschis, zone construite și relief variat – totul pentru o experiență completă.</p>
+        </div>
+        <div style="position:relative;min-height:300px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,194,46,.18);background:radial-gradient(circle at 45% 50%,rgba(255,194,46,.08),transparent 60%),repeating-radial-gradient(circle at 45% 50%,rgba(255,194,46,.07) 0 1px,transparent 1px 26px),linear-gradient(135deg,#12161d,#0a0d11)">
+          <span style="position:absolute;top:30%;left:32%;display:flex;flex-direction:column;align-items:center"><i data-lucide="map-pin" style="width:22px;height:22px;color:#FFC22E"></i><span style="font-size:11px;color:#fff;font-weight:600;margin-top:2px">Drăgășani</span></span>
+          <span style="position:absolute;top:54%;left:30%;display:flex;flex-direction:column;align-items:center"><i data-lucide="map-pin" style="width:20px;height:20px;color:#FFC22E"></i><span style="font-size:10px;color:#cfd2d8;margin-top:2px">Lungești</span></span>
+          <span style="position:absolute;top:50%;left:60%;display:flex;flex-direction:column;align-items:center"><i data-lucide="map-pin" style="width:20px;height:20px;color:#FFC22E"></i><span style="font-size:10px;color:#cfd2d8;margin-top:2px">Mădulari</span></span>
+          <span style="position:absolute;top:70%;left:46%;display:flex;flex-direction:column;align-items:center"><i data-lucide="map-pin" style="width:26px;height:26px;color:#FF6A2C"></i><span class="osw" style="font-size:12px;color:#fff;font-weight:600;margin-top:2px;text-transform:uppercase">Carcadiești</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:34px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <sc-for list="{{ massacresCards }}" as="mc" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:15px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:26px 20px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-4px);border-color:rgba(255,194,46,.45)">
+          <span style="width:58px;height:58px;border-radius:50%;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ mc.icon }}" style="width:26px;height:26px;color:#FFC22E"></i></span>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:16px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ mc.t }}</h3>
+          <p style="margin-top:9px;font-size:13px;color:#9a9ea6;line-height:1.55;flex:1">{{ mc.d }}</p>
+          <a href="#contact" onClick="{{ goContact }}" style="margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:11px;border-radius:8px;text-decoration:none" style-hover="filter:brightness(1.08)">Vezi detalii</a>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px 84px">
+    <div style="text-align:center;margin-bottom:26px"><h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;color:#fff">Informații cheie</h2><div style="margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:8px"><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div><i data-lucide="star" style="width:12px;height:12px;color:#FFC22E"></i><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div></div></div>
+    <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.5),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:32px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px">
+      <sc-for list="{{ massacresInfo }}" as="mi" hint-placeholder-count="6">
+        <div style="text-align:center"><i data-lucide="{{ mi.icon }}" style="width:30px;height:30px;color:#FFC22E"></i><h3 class="osw" style="margin-top:12px;font-weight:700;font-size:17px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ mi.n }}</h3><p style="margin-top:6px;font-size:12.5px;color:#9a9ea6;line-height:1.45">{{ mi.l }}</p></div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEchipament }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 40px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.55) 50%,rgba(6,8,11,.35)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Echipament</h1>
+      <p style="margin-top:16px;font-size:clamp(15px,1.9vw,19px);color:#c5c8cf;max-width:50ch;line-height:1.5">Arena <span style="color:#FFC22E;font-weight:600">Lupilor</span> îți oferă echipament selectat pentru performanță, realism și siguranță pe teren.</p>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:28px">
+        <div style="display:flex;align-items:center;gap:12px"><i data-lucide="shield-check" style="width:26px;height:26px;color:#FFC22E"></i><span><span class="osw" style="display:block;font-weight:600;font-size:14px;text-transform:uppercase;color:#fff">Performanță</span><span style="font-size:12px;color:#9a9ea6">Echipamente testate</span></span></div>
+        <div style="display:flex;align-items:center;gap:12px"><i data-lucide="crosshair" style="width:26px;height:26px;color:#FFC22E"></i><span><span class="osw" style="display:block;font-weight:600;font-size:14px;text-transform:uppercase;color:#fff">Realism</span><span style="font-size:12px;color:#9a9ea6">Detalii autentice</span></span></div>
+        <div style="display:flex;align-items:center;gap:12px"><i data-lucide="hard-hat" style="width:26px;height:26px;color:#FFC22E"></i><span><span class="osw" style="display:block;font-weight:600;font-size:14px;text-transform:uppercase;color:#fff">Siguranță</span><span style="font-size:12px;color:#9a9ea6">Protecția e prioritară</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:14px 22px 10px">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <sc-for list="{{ equipFilters }}" as="f" hint-placeholder-count="8">
+        <button onClick="{{ f.go }}" style="{{ f.style }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+      <sc-for list="{{ equipCats }}" as="ec" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <div style="position:relative;height:180px;overflow:hidden;background:#0c0f13">
+            <sc-if value="{{ ec.img }}" hint-placeholder-val="{{ true }}"><img src="{{ ec.img }}" alt="{{ ec.t }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /></sc-if>
+            <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,13,17,.75),transparent 65%)"></div>
+            <i data-lucide="{{ ec.icon }}" style="width:34px;height:34px;color:rgba(255,194,46,.7);position:absolute;top:18px;right:18px"></i>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;flex:1;text-align:center;align-items:center">
+            <h3 class="osw" style="font-weight:700;font-size:21px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ ec.t }}</h3>
+            <p style="margin-top:9px;font-size:14px;color:#9a9ea6;line-height:1.5;flex:1">{{ ec.d }}</p>
+            <a href="#contact" onClick="{{ goContact }}" style="margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px 22px;border-radius:8px;text-decoration:none" style-hover="filter:brightness(1.08)">Vezi produsele</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,194,46,.3);background:radial-gradient(110% 130% at 88% 50%,rgba(255,160,40,.12),transparent 55%),linear-gradient(120deg,#161a12,#0a0d11 70%);padding:34px 32px">
+      <span style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:6px"><i data-lucide="star" style="width:13px;height:13px"></i>Recomandat</span>
+      <h2 class="osw" style="margin-top:16px;font-weight:700;font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;color:#fff">Kit Operator Complet</h2>
+      <p style="margin-top:8px;color:#c5c8cf;font-size:15px">Set complet pentru performanță și protecție pe teren.</p>
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:620px">
+        <sc-for list="{{ kitItems }}" as="ki" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#e8e9ec"><i data-lucide="check" style="width:17px;height:17px;color:#FFC22E;flex-shrink:0"></i>{{ ki }}</div>
+        </sc-for>
+      </div>
+      <div style="margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+        <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:18px;color:#7a7e86;text-decoration:line-through;font-family:'Oswald'">1.799 RON</span><span class="osw" style="font-weight:700;font-size:34px;color:#FFC22E">1.449 <span style="font-size:.55em;color:#c5c8cf">RON</span></span></div>
+        <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Vezi detalii kit<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px 84px">
+    <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.5),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:30px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
+      <sc-for list="{{ equipBenefits }}" as="eb" hint-placeholder-count="4">
+        <div style="display:flex;gap:14px;align-items:flex-start"><i data-lucide="{{ eb.icon }}" style="width:30px;height:30px;color:#FFC22E;flex-shrink:0"></i><div><h3 class="osw" style="font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ eb.t }}</h3><p style="margin-top:6px;font-size:13px;color:#9a9ea6;line-height:1.5">{{ eb.d }}</p></div></div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isServicii }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 50px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Servicii</h1>
+      <p style="margin-top:16px;font-size:clamp(15px,1.9vw,19px);color:#c5c8cf;max-width:52ch;line-height:1.5">Soluții complete pentru pasionații de airsoft – echipamente de calitate și evenimente memorabile.</p>
+      <div style="margin-top:20px;display:flex;align-items:center;gap:10px"><div style="width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,194,46,.6))"></div><i data-lucide="star" style="width:14px;height:14px;color:#FFC22E"></i><div style="width:60px;height:1px;background:linear-gradient(90deg,rgba(255,194,46,.6),transparent)"></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px 10px">
+    <div style="text-align:center;margin-bottom:32px"><h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;color:#fff">Servicii Principale</h2><div style="margin:12px auto 0;width:60px;height:3px;background:#FFC22E;border-radius:2px"></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px">
+      <sc-for list="{{ servicesMain }}" as="s" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <div style="position:relative;height:140px;overflow:hidden;background:#0c0f13;display:flex;align-items:center;justify-content:center"><img src="{{ s.img }}" alt="{{ s.t }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,13,17,.62),rgba(11,13,17,.32))"></div><span style="position:relative;z-index:1;width:60px;height:60px;border-radius:50%;background:rgba(10,12,16,.78);border:1px solid rgba(255,194,46,.5);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ s.icon }}" style="width:28px;height:28px;color:#FFC22E"></i></span></div>
+          <div style="padding:22px 20px;display:flex;flex-direction:column;flex:1;text-align:center;align-items:center">
+            <h3 class="osw" style="font-weight:600;font-size:17px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ s.t }}</h3>
+            <p style="margin-top:9px;font-size:13.5px;color:#9a9ea6;line-height:1.5;flex:1">{{ s.d }}</p>
+            <a href="#contact" onClick="{{ s.go }}" style="margin-top:16px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,194,46,.5);color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:10px 22px;border-radius:8px;text-decoration:none" style-hover="background:rgba(255,194,46,.1)">Detalii</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1100px;margin:0 auto;padding:40px 22px 10px">
+    <div style="text-align:center;margin-bottom:32px"><h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;color:#fff">Servicii Conexe</h2><div style="margin:12px auto 0;width:60px;height:3px;background:#FFC22E;border-radius:2px"></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
+      <sc-for list="{{ servicesConex }}" as="sc" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <div style="position:relative;height:170px;overflow:hidden;background:#0c0f13;display:flex;align-items:center;justify-content:center"><img src="{{ sc.img }}" alt="{{ sc.t }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,13,17,.62),rgba(11,13,17,.32))"></div><span style="position:relative;z-index:1;width:64px;height:64px;border-radius:50%;background:rgba(10,12,16,.78);border:1px solid rgba(255,194,46,.5);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ sc.icon }}" style="width:30px;height:30px;color:#FFC22E"></i></span></div>
+          <div style="padding:24px 22px;display:flex;flex-direction:column;flex:1;text-align:center;align-items:center">
+            <h3 class="osw" style="font-weight:700;font-size:21px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ sc.t }}</h3>
+            <p style="margin-top:10px;font-size:14px;color:#9a9ea6;line-height:1.55;flex:1">{{ sc.d }}</p>
+            <a href="#publicitate" onClick="{{ sc.go }}" style="margin-top:18px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,194,46,.5);color:#FFC22E;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:11px 24px;border-radius:8px;text-decoration:none" style-hover="background:rgba(255,194,46,.1)">Detalii</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:40px 22px 84px">
+    <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,194,46,.2);background:radial-gradient(110% 130% at 88% 50%,rgba(255,140,40,.16),transparent 55%),linear-gradient(120deg,#15120c,#0a0d11 65%);padding:36px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+      <div style="flex:1;min-width:260px">
+        <h3 class="osw" style="font-weight:700;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#fff">Ai nevoie de servicii personalizate?</h3>
+        <p class="osw" style="margin-top:6px;font-weight:500;font-size:16px;text-transform:uppercase;letter-spacing:.02em;color:#FFC22E">Contactează-ne și găsim împreună cea mai bună soluție!</p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:22px;font-size:15px;color:#e8e9ec">
+          <a href="tel:0723773563" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#e8e9ec"><i data-lucide="phone" style="width:18px;height:18px;color:#FFC22E"></i>0723 773 563</a>
+          <a href="mailto:catalincatevolution@gmail.com" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#e8e9ec"><i data-lucide="mail" style="width:18px;height:18px;color:#FFC22E"></i>catalincatevolution@gmail.com</a>
+        </div>
+      </div>
+      <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none;flex-shrink:0" style-hover="transform:translateY(-2px)">Contactează-ne<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMentenanta }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 50px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(34px,5.4vw,68px);line-height:.98;text-transform:uppercase;color:#fff">Mentenanță <span style="color:#FFC22E">echipamente airsoft</span></h1>
+      <div style="margin-top:16px;width:54px;height:3px;background:#FFC22E;border-radius:2px"></div>
+      <p style="margin-top:18px;font-size:clamp(15px,1.9vw,19px);color:#c5c8cf;max-width:60ch;line-height:1.55">Servicii complete de mentenanță, diagnosticare, reparare și upgrade pentru replici airsoft. Readucem echipamentul tău la performanță maximă.</p>
+      <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ mentenantaGama }}" as="gm" hint-placeholder-count="4">
+          <span style="padding:9px 16px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,194,46,.3);font-size:13.5px;color:#FFE6A8;font-family:'Oswald';font-weight:500;text-transform:uppercase;letter-spacing:.03em">{{ gm }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+      <sc-for list="{{ mentenantaSteps }}" as="ms" hint-placeholder-count="4">
+        <div style="border-radius:15px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:28px 24px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <span style="width:54px;height:54px;border-radius:13px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ ms.icon }}" style="width:26px;height:26px;color:#FFC22E"></i></span>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ ms.t }}</h3>
+          <p style="margin-top:9px;font-size:14px;color:#9a9ea6;line-height:1.6">{{ ms.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:920px;margin:0 auto;padding:34px 22px 84px">
+    <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.7),rgba(11,13,17,.7));border:1px solid rgba(255,255,255,.08);padding:34px 30px">
+      <h2 class="osw" style="text-align:center;font-weight:700;font-size:clamp(22px,3vw,30px);text-transform:uppercase;color:#fff">Cerere service</h2>
+      <p style="text-align:center;margin-top:8px;color:#9a9ea6;font-size:14px">Completează formularul și te contactăm cu o estimare.</p>
+      <sc-if value="{{ serviceSent }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 16px">
+          <span style="width:70px;height:70px;border-radius:50%;background:rgba(46,180,110,.12);border:1px solid rgba(46,180,110,.4);display:flex;align-items:center;justify-content:center"><i data-lucide="check" style="width:32px;height:32px;color:#34d07f"></i></span>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:20px;text-transform:uppercase;color:#fff">Cerere trimisă!</h3>
+          <p style="margin-top:8px;color:#9a9ea6;font-size:15px;max-width:38ch">Mulțumim! Te contactăm în cel mai scurt timp cu o estimare.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ serviceNotSent }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submitService }}" style="margin-top:22px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px" data-formrow>
+          <div><input name="nume" value="{{ serviceForm.nume }}" onInput="{{ onServiceField }}" placeholder="Nume" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none" style-focus="border-color:rgba(255,194,46,.6)" /><sc-if value="{{ serviceErrors.nume }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:6px;font-size:12.5px;color:#ff6b6b">{{ serviceErrors.nume }}</span></sc-if></div>
+          <div><input name="telefon" value="{{ serviceForm.telefon }}" onInput="{{ onServiceField }}" placeholder="Telefon" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none" style-focus="border-color:rgba(255,194,46,.6)" /><sc-if value="{{ serviceErrors.telefon }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:6px;font-size:12.5px;color:#ff6b6b">{{ serviceErrors.telefon }}</span></sc-if></div>
+        </div>
+        <input name="tip" value="{{ serviceForm.tip }}" onInput="{{ onServiceField }}" placeholder="Tip replică (AEG, GBB, sniper, gaz...)" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none" style-focus="border-color:rgba(255,194,46,.6)" />
+        <div><textarea name="mesaj" value="{{ serviceForm.mesaj }}" onInput="{{ onServiceField }}" placeholder="Descrie problema sau upgrade-ul dorit" rows="5" style="width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;outline:none;resize:vertical;min-height:130px" style-focus="border-color:rgba(255,194,46,.6)"></textarea><sc-if value="{{ serviceErrors.mesaj }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:6px;font-size:12.5px;color:#ff6b6b">{{ serviceErrors.mesaj }}</span></sc-if></div>
+        <button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:16px;border:none;border-radius:11px;cursor:pointer" style-hover="filter:brightness(1.07)"><i data-lucide="send" style="width:19px;height:19px"></i>Trimite cererea</button>
+      </form>
+      </sc-if>
+      <div style="margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;justify-content:center;gap:22px;font-size:14.5px;color:#c5c8cf">
+        <a href="tel:0723773563" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#c5c8cf"><i data-lucide="phone" style="width:17px;height:17px;color:#FFC22E"></i>0723 773 563</a>
+        <a href="mailto:catalincatevolution@gmail.com" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#c5c8cf"><i data-lucide="mail" style="width:17px;height:17px;color:#FFC22E"></i>catalincatevolution@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPublicitate }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 50px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(38px,6.5vw,76px);line-height:.95;text-transform:uppercase;color:#fff">Filme & <span style="color:#FFC22E">Advertising</span></h1>
+      <div style="margin-top:16px;width:54px;height:3px;background:#FFC22E;border-radius:2px"></div>
+      <p style="margin-top:18px;font-size:clamp(15px,1.9vw,19px);color:#c5c8cf;max-width:62ch;line-height:1.6">Oferim logistică, recuzită și consultanță pentru producții de film, videoclipuri și reclame. Echipamente militare autentice și suport profesional pentru proiectul tău.</p>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:30px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+      <sc-for list="{{ publicitateCards }}" as="pc" hint-placeholder-count="4">
+        <div style="border-radius:15px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:28px 24px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <span style="width:54px;height:54px;border-radius:13px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ pc.icon }}" style="width:26px;height:26px;color:#FFC22E"></i></span>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ pc.t }}</h3>
+          <p style="margin-top:9px;font-size:14px;color:#9a9ea6;line-height:1.6">{{ pc.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px">
+    <div style="{{ despreGrid }}">
+      <div style="position:relative;min-height:280px;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.5),transparent 55%),url('assets/publicitate-set.png') center/cover no-repeat"><span style="position:absolute;bottom:10px;left:12px;font-family:'JetBrains Mono';font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase">platou filmare · recuzită</span></div>
+      <div>
+        <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.2vw,36px);text-transform:uppercase;color:#fff;line-height:1.04">Partener de încredere pentru <span style="color:#FFC22E">producțiile tale</span></h2>
+        <p style="margin-top:16px;color:#bcbfc6;font-size:15.5px;line-height:1.7">Colaborăm cu case de film, agenții de publicitate și producători independenți, oferind autenticitate militară și logistică completă pentru orice scenă de acțiune.</p>
+        <p style="margin-top:12px;color:#bcbfc6;font-size:15.5px;line-height:1.7">De la recuzită și echipamente, până la consultanță tehnică și figurație – suntem alături de tine la fiecare cadru.</p>
+        <a href="mailto:catalincatevolution@gmail.com" style="margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Solicită ofertă pentru producție<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+      </div>
+    </div>
+  </section>
+  <div style="height:60px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGalerie }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:168px 22px 44px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Galerie</h1>
+      <p class="osw" style="margin-top:6px;font-weight:600;font-size:clamp(16px,2vw,22px);text-transform:uppercase;letter-spacing:.04em;color:#FFC22E">Amintiri din teren</p>
+      <p style="margin-top:14px;font-size:clamp(15px,1.8vw,18px);color:#c5c8cf;max-width:54ch;line-height:1.55">Momente, emoții și adrenalină surprinse în cele mai intense experiențe airsoft de la Arena Lupilor.</p>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:10px 22px 30px">
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <button onClick="{{ setFoto }}" style="{{ tabFotoStyle }}"><i data-lucide="camera" style="width:19px;height:19px"></i>Foto</button>
+      <button onClick="{{ setVideo }}" style="{{ tabVideoStyle }}"><i data-lucide="play" style="width:19px;height:19px"></i>Video</button>
+    </div>
+  </section>
+
+  <sc-if value="{{ isFoto }}" hint-placeholder-val="{{ true }}">
+  <section style="max-width:1320px;margin:0 auto;padding:0 22px 30px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px">
+      <sc-for list="{{ galleryAlbums }}" as="al" hint-placeholder-count="3">
+        <div style="position:relative;height:200px;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#0c0f13;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-4px);border-color:rgba(255,194,46,.45)">
+          <img src="{{ al.img }}" alt="{{ al.t }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" />
+          <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(6,8,11,.9),rgba(6,8,11,.5))"></div>
+          <i data-lucide="{{ al.icon }}" style="width:38px;height:38px;color:#FFC22E;position:relative;z-index:2"></i>
+          <h3 class="osw" style="margin-top:14px;font-weight:700;font-size:22px;text-transform:uppercase;color:#fff;letter-spacing:.03em;position:relative;z-index:2">{{ al.t }}</h3>
+          <span style="margin-top:6px;display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#c5c8cf;position:relative;z-index:2"><i data-lucide="image" style="width:15px;height:15px;color:#FFC22E"></i>{{ al.n }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="columns:240px;column-gap:14px">
+      <sc-for list="{{ galleryPhotos }}" as="ph" hint-placeholder-count="9">
+        <div onClick="{{ ph.openClick }}" style="break-inside:avoid;margin-bottom:14px;position:relative;height:220px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);cursor:pointer;background:#0c0f13" style-hover="border-color:rgba(255,194,46,.5)">
+          <img src="{{ ph.img }}" alt="{{ ph.label }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,11,.55),transparent 55%)"></div>
+          <span style="position:absolute;bottom:8px;left:10px;font-family:'JetBrains Mono';font-size:9px;color:rgba(255,255,255,.75);text-transform:uppercase">{{ ph.label }}</span>
+          <span style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;background:rgba(10,12,16,.7);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center"><i data-lucide="maximize-2" style="width:15px;height:15px;color:#FFC22E"></i></span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="text-align:center;margin-top:20px"><button onClick="{{ goGalerie }}" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,194,46,.5);background:rgba(255,194,46,.06);color:#FFE6A8;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:13px 26px;border-radius:9px;cursor:pointer" style-hover="background:rgba(255,194,46,.14)">Vezi mai multe fotografii<i data-lucide="plus" style="width:16px;height:16px"></i></button></div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width:1320px;margin:0 auto;padding:0 22px 30px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+      <sc-for list="{{ galleryVideos }}" as="vd" hint-placeholder-count="5">
+        <div onClick="{{ vd.openClick }}" style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));cursor:pointer;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-4px);border-color:rgba(255,194,46,.45)">
+          <div style="position:relative;height:140px;overflow:hidden;background:#0c0f13;display:flex;align-items:center;justify-content:center">
+            <img src="{{ vd.img }}" alt="{{ vd.t }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+            <div style="position:absolute;inset:0;background:rgba(6,8,11,.42)"></div>
+            <span style="position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:rgba(10,12,16,.6);border:1px solid rgba(255,194,46,.5);display:flex;align-items:center;justify-content:center"><i data-lucide="play" style="width:22px;height:22px;color:#FFC22E"></i></span>
+            <span style="position:absolute;bottom:8px;right:9px;z-index:1;background:rgba(6,8,11,.85);color:#fff;font-size:11px;font-family:'JetBrains Mono';padding:3px 7px;border-radius:5px">{{ vd.dur }}</span>
+          </div>
+          <div style="padding:16px"><h3 class="osw" style="font-weight:600;font-size:15px;text-transform:uppercase;color:#fff;letter-spacing:.02em;line-height:1.2">{{ vd.t }}</h3><p style="margin-top:7px;font-size:12.5px;color:#9a9ea6;line-height:1.5">{{ vd.d }}</p></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="text-align:center;margin-top:24px"><button onClick="{{ goGalerie }}" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,194,46,.5);background:rgba(255,194,46,.06);color:#FFE6A8;font-family:'Oswald';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:13px 26px;border-radius:9px;cursor:pointer" style-hover="background:rgba(255,194,46,.14)">Vezi mai multe videoclipuri<i data-lucide="plus" style="width:16px;height:16px"></i></button></div>
+  </section>
+  </sc-if>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px 84px">
+    <div style="border-radius:16px;background:linear-gradient(160deg,rgba(22,25,30,.55),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:32px 26px">
+      <div style="text-align:center;margin-bottom:26px"><h2 class="osw" style="font-weight:700;font-size:clamp(22px,3.2vw,34px);text-transform:uppercase;color:#fff">Urmărește Arena Lupilor pe</h2><div style="margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:8px"><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div><i data-lucide="star" style="width:12px;height:12px;color:#FFC22E"></i><div style="width:40px;height:1px;background:rgba(255,194,46,.5)"></div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+        <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><span style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#feda75,#d62976 50%,#962fbf);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="instagram" style="width:24px;height:24px;color:#fff"></i></span><div style="flex:1"><span class="osw" style="display:block;font-weight:600;font-size:14px;text-transform:uppercase;color:#fff">Instagram</span><span style="font-size:12px;color:#9a9ea6">@arena.lupilor</span></div><a href="#" style="background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:7px;text-decoration:none">Urmărește</a></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><span style="width:48px;height:48px;border-radius:12px;background:#1877f2;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="facebook" style="width:24px;height:24px;color:#fff"></i></span><div style="flex:1"><span class="osw" style="display:block;font-weight:600;font-size:14px;text-transform:uppercase;color:#fff">Facebook</span><span style="font-size:12px;color:#9a9ea6">Arena Lupilor Airsoft</span></div><a href="#" style="background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:7px;text-decoration:none">Urmărește</a></div>
+        <div style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><span style="width:48px;height:48px;border-radius:12px;background:#ff0000;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="youtube" style="width:26px;height:26px;color:#fff"></i></span><div style="flex:1"><span class="osw" style="display:block;font-weight:600;font-size:14px;text-transform:uppercase;color:#fff">YouTube</span><span style="font-size:12px;color:#9a9ea6">Arena Lupilor Airsoft</span></div><a href="#" style="background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:7px;text-decoration:none">Abonează-te</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRecrutari }}" hint-placeholder-val="{{ false }}">
+<div style="animation:fadeUp .5s ease">
+  <section style="position:relative;padding:172px 22px 50px;overflow:hidden;background:linear-gradient(90deg,rgba(6,8,11,.95),rgba(6,8,11,.5) 50%,rgba(6,8,11,.3)),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 11px,transparent 11px 22px),linear-gradient(135deg,#15191e,#0a0d11)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h1 class="osw" style="font-weight:700;font-size:clamp(40px,7vw,82px);line-height:.95;text-transform:uppercase;color:#fff">Recrutări</h1>
+      <p class="osw" style="margin-top:6px;font-weight:600;font-size:clamp(16px,2vw,22px);text-transform:uppercase;letter-spacing:.04em;color:#FFC22E">Alătură-te haitei</p>
+      <p style="margin-top:14px;font-size:clamp(15px,1.8vw,18px);color:#c5c8cf;max-width:56ch;line-height:1.55">Cauți o echipă serioasă, antrenamente reale și prieteni pe care te poți baza pe teren? Arena Lupilor te așteaptă.</p>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:34px 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+      <sc-for list="{{ recrutariBenefits }}" as="rb" hint-placeholder-count="4">
+        <div style="border-radius:15px;background:linear-gradient(160deg,rgba(22,25,30,.6),rgba(11,13,17,.6));border:1px solid rgba(255,255,255,.07);padding:28px 24px;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-5px);border-color:rgba(255,194,46,.45)">
+          <span style="width:54px;height:54px;border-radius:13px;background:rgba(255,194,46,.1);border:1px solid rgba(255,194,46,.3);display:flex;align-items:center;justify-content:center"><i data-lucide="{{ rb.icon }}" style="width:26px;height:26px;color:#FFC22E"></i></span>
+          <h3 class="osw" style="margin-top:16px;font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em">{{ rb.t }}</h3>
+          <p style="margin-top:9px;font-size:14px;color:#9a9ea6;line-height:1.6">{{ rb.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:24px 22px 84px">
+    <div style="{{ despreGrid }}">
+      <div>
+        <h2 class="osw" style="font-weight:700;font-size:clamp(24px,3.4vw,38px);text-transform:uppercase;color:#fff;line-height:1.04">Ești pregătit să intri <span style="color:#FFC22E">în haită?</span></h2>
+        <p style="margin-top:16px;color:#bcbfc6;font-size:16px;line-height:1.7">Indiferent că ești la prima ta misiune sau un veteran al terenului, la Arena Lupilor găsești locul potrivit pentru a evolua. Te instruim, te echipăm și te integrăm într-o echipă unită.</p>
+        <p style="margin-top:12px;color:#bcbfc6;font-size:16px;line-height:1.7">Trimite-ne un mesaj și hai să ne cunoaștem. Următoarea misiune te așteaptă.</p>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px">
+          <a href="#contact" onClick="{{ goContact }}" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;font-family:'Oswald';font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none" style-hover="transform:translateY(-2px)">Înscrie-te acum<i data-lucide="arrow-right" style="width:17px;height:17px"></i></a>
+          <a href="tel:0723773563" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);color:#fff;font-family:'Oswald';font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:15px 28px;border-radius:9px;text-decoration:none;border:1px solid rgba(255,194,46,.5)" style-hover="background:rgba(255,194,46,.1)"><i data-lucide="phone" style="width:17px;height:17px"></i>Sună-ne</a>
+        </div>
+      </div>
+      <div style="position:relative;min-height:300px;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(0deg,rgba(6,8,11,.55),transparent 60%),url('assets/forest-player.jpg') center/cover no-repeat"><span style="position:absolute;bottom:10px;left:12px;font-family:'JetBrains Mono';font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase">echipă · briefing</span></div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!--PAGES-->
+
+</main>
+
+<footer style="position:relative;background:#05070a;border-top:1px solid rgba(255,255,255,.06);padding:54px 22px 26px">
+  <div style="{{ footGrid }}" data-footgrid>
+    <div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1c1f24,#0a0c0f);border:2px solid #FFC22E;display:flex;align-items:center;justify-content:center"><i data-lucide="paw-print" style="width:26px;height:26px;color:#FFC22E"></i></span>
+        <span class="osw" style="line-height:1.1"><span style="display:block;font-weight:700;font-size:18px;letter-spacing:.05em;color:#fff">ARENA LUPILOR</span><span style="display:block;font-size:9px;letter-spacing:.34em;color:#FFC22E;margin-top:2px">AIRSOFT CLUB</span></span>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:13px;font-size:14px;color:#aeb2b9">
+        <a href="tel:0723773563" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#aeb2b9"><i data-lucide="phone" style="width:16px;height:16px;color:#FFC22E"></i>0723 773 563</a>
+        <a href="mailto:catalincatevolution@gmail.com" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#aeb2b9"><i data-lucide="mail" style="width:16px;height:16px;color:#FFC22E"></i>catalincatevolution@gmail.com</a>
+        <span style="display:inline-flex;align-items:flex-start;gap:10px"><i data-lucide="map-pin" style="width:16px;height:16px;color:#FFC22E;margin-top:2px"></i>Str. Scheiul de Jos nr. 7,<br>Sector 2, București</span>
+      </div>
+    </div>
+    <div>
+      <h4 class="osw" style="font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:18px">Informații</h4>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px">
+        <a href="#despre-noi" onClick="{{ goDespre }}" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Despre Noi</a>
+        <a href="#recrutari" onClick="{{ goRecrutari }}" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Recrutări</a>
+        <a href="#galerie" onClick="{{ goGalerie }}" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Galerie</a>
+        <a href="#contact" onClick="{{ goContact }}" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="osw" style="font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:18px">Politici</h4>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px">
+        <a href="#" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Politica de Cookie-uri</a>
+        <a href="#" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Termeni și Condiții</a>
+        <a href="#" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Politica de Confidențialitate – GDPR</a>
+        <a href="#" style="text-decoration:none;color:#aeb2b9" style-hover="color:#FFC22E">Info ANPC</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="osw" style="font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:18px">Plată securizată</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span style="display:flex;flex-direction:column;line-height:.9;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)"><span style="font-family:'Oswald';font-weight:700;font-size:13px;letter-spacing:.08em;color:#fff">NETOPIA</span><span style="font-size:8px;letter-spacing:.22em;color:#9a9ea6">PAYMENTS</span></span>
+        <span style="padding:9px 13px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-family:'Oswald';font-weight:700;font-size:13px;color:#fff;font-style:italic">mastercard</span>
+        <span style="padding:9px 13px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-family:'Oswald';font-weight:700;font-size:14px;color:#1a5fd0;letter-spacing:.04em">VISA</span>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:12px">
+        <a href="#" style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#cfd2d8" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="facebook" style="width:17px;height:17px"></i></a>
+        <a href="#" style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#cfd2d8" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="instagram" style="width:17px;height:17px"></i></a>
+        <a href="#" style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#cfd2d8" style-hover="border-color:rgba(255,194,46,.5);color:#FFC22E"><i data-lucide="youtube" style="width:18px;height:18px"></i></a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1320px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.06);text-align:center;font-size:13px;color:#7a7e86">© 2025 Arena Lupilor Airsoft Club · Catevolution SRL. Toate drepturile rezervate.</div>
+</footer>
+
+<sc-if value="{{ showTop }}" hint-placeholder-val="{{ false }}">
+  <button onClick="{{ scrollTop }}" aria-label="Sus" style="position:fixed;bottom:24px;right:24px;z-index:150;width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#FFC93B,#F0A810);color:#0a0a0a;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 28px -10px rgba(255,194,46,.7);animation:fadeIn .25s ease" style-hover="transform:translateY(-3px)"><i data-lucide="arrow-up" style="width:22px;height:22px"></i></button>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    route: 'home', menuOpen: false, searchOpen: false, dropOpen: false,
+    query: '', showTop: false,
+    galTab: 'foto', eqFilter: 'Toate', openRule: 0,
+    lightbox: null, videoModal: null,
+    form: { nume:'', email:'', telefon:'', mesaj:'' }, errors: {}, sent: false,
+    serviceForm: { nume:'', telefon:'', tip:'', mesaj:'' }, serviceErrors: {}, serviceSent: false,
+    vw: (typeof window !== 'undefined' ? window.innerWidth : 1280)
+  };
+
+  routeFromHash() {
+    const h = (location.hash || '').replace(/^#/, '').trim();
+    return h || 'home';
+  }
+  componentDidMount() {
+    this._onHash = () => { this.setState({ route: this.routeFromHash(), menuOpen:false, searchOpen:false, dropOpen:false }); window.scrollTo(0,0); };
+    window.addEventListener('hashchange', this._onHash);
+    this._onScroll = () => { const s = window.scrollY > 500; if (s !== this.state.showTop) this.setState({ showTop: s }); };
+    window.addEventListener('scroll', this._onScroll, { passive:true });
+    this._onResize = () => { if (window.innerWidth !== this.state.vw) this.setState({ vw: window.innerWidth }); };
+    window.addEventListener('resize', this._onResize, { passive:true });
+    this.setState({ route: this.routeFromHash() });
+    this.icons();
+    this.playHero();
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this._onHash); window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onResize); }
+  componentDidUpdate() { this.icons(); this.playHero(); this.syncLightbox(); }
+  syncLightbox() {
+    const el = document.querySelector('[data-lb-img]');
+    if (!el) return;
+    const want = this.state.lightbox ? this.state.lightbox.img : '';
+    if (want && el.getAttribute('src') !== want) el.src = want;
+  }
+  playHero() {
+    const tryPlay = () => {
+      const v = document.querySelector('[data-hero-video]');
+      if (v) { v.muted = true; v.loop = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    };
+    [120, 350, 900].forEach(d => setTimeout(tryPlay, d));
+  }
+  icons() {
+    const draw = () => { if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch(e){} return true; } return false; };
+    if (!draw()) { let t=0; const w=setInterval(()=>{ if(draw()||t++>50) clearInterval(w); }, 80); }
+    [60,200,450].forEach(d => setTimeout(draw, d));
+  }
+
+  nav(route) { return (e) => { if (e && e.preventDefault) e.preventDefault(); location.hash = route; this.setState({ route, menuOpen:false, searchOpen:false, dropOpen:false }); window.scrollTo(0,0); }; }
+  tabStyle(active) {
+    return { display:'inline-flex', alignItems:'center', gap:'10px', padding:'13px 30px', borderRadius:'11px', fontFamily:"'Oswald',sans-serif", fontWeight:600, fontSize:'16px', letterSpacing:'.06em', textTransform:'uppercase', cursor:'pointer',
+      border:'1px solid '+(active?'rgba(255,194,46,.6)':'rgba(255,255,255,.1)'),
+      background: active?'linear-gradient(135deg,rgba(255,194,46,.2),rgba(120,88,20,.28))':'rgba(255,255,255,.03)',
+      color: active?'#FFE6A8':'#c2c5cc' };
+  }
+
+  renderVals() {
+    const r = this.state.route;
+    const airsoftRoutes = ['despre-airsoft','pachete-airsoft','tipuri-de-joc','reguli'];
+    const known = ['home','despre-noi','despre-airsoft','pachete-airsoft','tipuri-de-joc','reguli','massacres','echipament','servicii','mentenanta','publicitate','galerie','galerie-foto','galerie-video','contact','recrutari'];
+    const base = { display:'inline-flex', alignItems:'center', gap:'5px', padding:'9px 14px', borderRadius:'10px', fontSize:'14.5px', fontWeight:600, color:'#C2C5CC', textDecoration:'none', border:'1px solid transparent', transition:'all .2s', cursor:'pointer', whiteSpace:'nowrap' };
+    const active = { ...base, color:'#FFE6A8', background:'linear-gradient(135deg, rgba(255,194,46,.22), rgba(120,88,20,.32))', border:'1px solid rgba(255,194,46,.55)', boxShadow:'0 0 20px -7px rgba(255,194,46,.55)' };
+    const mk = (on) => on ? active : base;
+
+    const mBase = { display:'flex', alignItems:'center', justifyContent:'space-between', padding:'17px 18px', borderRadius:'12px', fontFamily:"'Oswald',sans-serif", fontWeight:600, fontSize:'19px', textTransform:'uppercase', letterSpacing:'.03em', color:'#d6d8dd', textDecoration:'none', border:'1px solid rgba(255,255,255,.06)' };
+    const mActive = { ...mBase, color:'#0a0a0a', background:'linear-gradient(180deg,#FFC93B,#F0A810)' };
+
+    const navList = [
+      ['Home','home','goHome'],['Despre Noi','despre-noi','goDespre'],['Despre Airsoft','despre-airsoft','goAirsoft'],
+      ['Pachete Airsoft','pachete-airsoft','goPachete'],['Tipuri de Joc','tipuri-de-joc','goTipuri'],['Reguli de siguranță','reguli','goReguli'],
+      ['Recrutări','recrutari','goRecrutari'],['Massacres','massacres','goMassacres'],['Echipament','echipament','goEchipament'],
+      ['Servicii','servicii','goServicii'],['Galerie','galerie','goGalerie'],['Contact','contact','goContact']
+    ];
+    const mobileNav = navList.map(([label,route]) => ({ label, href:'#'+route, go:this.nav(route), mStyle: (r===route || (route==='despre-airsoft' && airsoftRoutes.includes(r) && r!=='home')) && r===route ? mActive : mBase }));
+
+    const searchIndex = [
+      { title:'Home', route:'home', icon:'home', kw:'pagina principală, adrenalină airsoft' },
+      { title:'Despre Noi', route:'despre-noi', icon:'users', kw:'club, înființat 2015, valori, statistici' },
+      { title:'Despre Airsoft', route:'despre-airsoft', icon:'info', kw:'ce este airsoftul, replici, bile 6mm' },
+      { title:'Pachete Airsoft', route:'pachete-airsoft', icon:'package', kw:'basic, soldat, lunetist, comando, prețuri' },
+      { title:'Tipuri de Joc', route:'tipuri-de-joc', icon:'crosshair', kw:'cover me, the bomb, capture the flag, scenarii' },
+      { title:'Reguli de siguranță', route:'reguli', icon:'shield-alert', kw:'protecția ochilor, fairplay, blind fire' },
+      { title:'Massacres 2026', route:'massacres', icon:'flame', kw:'milsim event, vâlcea, drăgășani, înscriere' },
+      { title:'Echipament', route:'echipament', icon:'shield', kw:'uniforme, arme, pistoale, optică, recuzită' },
+      { title:'Servicii', route:'servicii', icon:'wrench', kw:'mentenanță, jocuri private, închiriere, evenimente' },
+      { title:'Mentenanță Echipamente', route:'mentenanta', icon:'settings', kw:'diagnosticare, reparare, upgrade replici' },
+      { title:'Filme & Advertising', route:'publicitate', icon:'clapperboard', kw:'recuzită militară, producții film, reclame' },
+      { title:'Galerie', route:'galerie', icon:'image', kw:'foto, video, albume, savage easter, visul alb' },
+      { title:'Recrutări', route:'recrutari', icon:'user-plus', kw:'alătură-te echipei, devino membru' },
+      { title:'Contact', route:'contact', icon:'mail', kw:'telefon, email, adresă, formular, hartă' }
+    ];
+    const vw = this.state.vw;
+    const isDesk = vw >= 1000;
+    const showLogoWord = vw >= 1240;
+    const col2 = vw >= 860;
+    const burgerBtn = { width:'42px', height:'42px', borderRadius:'11px', background:'rgba(255,255,255,.04)', border:'1px solid rgba(255,255,255,.09)', color:'#e8e9ec', alignItems:'center', justifyContent:'center', cursor:'pointer' };
+
+    const q = this.state.query.trim().toLowerCase();
+    const results = (q ? searchIndex.filter(s => (s.title+' '+s.kw).toLowerCase().includes(q)) : searchIndex).map(s => ({ ...s, href:'#'+s.route, go:this.nav(s.route) }));
+
+    return {
+      isHome: r==='home' || !known.includes(r),
+      isDespreNoi: r==='despre-noi', isDespreAirsoft: r==='despre-airsoft', isPachete: r==='pachete-airsoft',
+      isTipuri: r==='tipuri-de-joc', isReguli: r==='reguli', isMassacres: r==='massacres', isEchipament: r==='echipament',
+      isServicii: r==='servicii', isMentenanta: r==='mentenanta', isPublicitate: r==='publicitate',
+      isGalerie: r==='galerie', isContact: r==='contact', isRecrutari: r==='recrutari',
+
+      nv_home: mk(r==='home' || !known.includes(r)), nv_despre: mk(r==='despre-noi'), nv_airsoft: mk(airsoftRoutes.includes(r)),
+      nv_recrutari: mk(r==='recrutari'), nv_massacres: mk(r==='massacres'), nv_echipament: mk(r==='echipament'),
+      nv_servicii: mk(r==='servicii'), nv_galerie: mk(['galerie','galerie-foto','galerie-video'].includes(r)), nv_contact: mk(r==='contact'),
+
+      goHome:this.nav('home'), goDespre:this.nav('despre-noi'), goAirsoft:this.nav('despre-airsoft'), goPachete:this.nav('pachete-airsoft'),
+      goTipuri:this.nav('tipuri-de-joc'), goReguli:this.nav('reguli'), goMassacres:this.nav('massacres'), goEchipament:this.nav('echipament'),
+      goServicii:this.nav('servicii'), goMentenanta:this.nav('mentenanta'), goPublicitate:this.nav('publicitate'),
+      goGalerie:this.nav('galerie'), goContact:this.nav('contact'), goRecrutari:this.nav('recrutari'),
+
+      airsoftDrop: [
+        { label:'Despre Airsoft', href:'#despre-airsoft', icon:'info', go:this.nav('despre-airsoft') },
+        { label:'Pachete Airsoft', href:'#pachete-airsoft', icon:'package', go:this.nav('pachete-airsoft') },
+        { label:'Tipuri de joc', href:'#tipuri-de-joc', icon:'crosshair', go:this.nav('tipuri-de-joc') },
+        { label:'Reguli de siguranță', href:'#reguli', icon:'shield-alert', go:this.nav('reguli') }
+      ],
+      mobileNav,
+
+      dispProgram: { display: vw>=620?'inline-flex':'none', alignItems:'center', gap:'7px' },
+      dispDesknav: { display: isDesk?'flex':'none', alignItems:'center', gap:'2px', flex:1, justifyContent:'center' },
+      dispBurger: { ...burgerBtn, display: isDesk?'none':'flex' },
+      dispLogoWord: showLogoWord ? { lineHeight:1, display:'block' } : { display:'none' },
+      despreGrid: { display:'grid', gridTemplateColumns: col2?'1fr 1fr':'1fr', gap: col2?'46px':'32px', alignItems:'center' },
+      footGrid: { display:'grid', gridTemplateColumns: vw>=900?'1.3fr 1fr 1fr 1.1fr':(vw>=560?'1fr 1fr':'1fr'), gap:'34px' },
+      isDesk, col2, vw,
+
+      menuOpen:this.state.menuOpen, searchOpen:this.state.searchOpen, dropOpen:this.state.dropOpen,
+      toggleMenu:()=>this.setState(s=>({menuOpen:!s.menuOpen})), closeMenu:()=>this.setState({menuOpen:false}),
+      toggleSearch:()=>this.setState(s=>({searchOpen:!s.searchOpen})),
+      openDrop:()=>{ clearTimeout(this._dropTimer); this.setState({dropOpen:true}); },
+      closeDrop:()=>{ clearTimeout(this._dropTimer); this._dropTimer = setTimeout(()=>this.setState({dropOpen:false}), 180); },
+      query:this.state.query, onQuery:(e)=>this.setState({query:e.target.value}),
+      searchResults:results, noResults: q && results.length===0,
+      showTop:this.state.showTop, scrollTop:()=>window.scrollTo({top:0,behavior:'smooth'}),
+
+      benefits: [
+        { t:'Jocuri private', d:'Oriunde în țară', icon:'map' },
+        { t:'Echipamente', d:'Profesionale', icon:'shield' },
+        { t:'Mentenanță', d:'Personalizată', icon:'settings' },
+        { t:'Evenimente', d:'Speciale & corporate', icon:'star' }
+      ],
+      packages: [
+        { name:'Pachet Basic', price:'99', popular:false, img:'assets/team.jpg', items:['Replica','Un încărcător cu bile','Ochelari','Mască de protecție'] },
+        { name:'Pachet Soldat', price:'149', popular:true, img:'assets/urban-smoke.jpg', items:['Replica','Muniție nelimitată','Uniformă','Echipament de protecție complet (cască, ochelari, mască, vestă, cotiere, genunchere)'] },
+        { name:'Pachet Lunetist', price:'199', popular:false, img:'assets/sniper-forest.jpg', items:['Replică sniper','Pistol','Ochelari','Mască de protecție','Costum special de camuflaj'] },
+        { name:'Pachet Comando', price:'249', popular:false, img:'assets/urban-dark.jpg', items:['Costum de soldat sau de lunetist și extra','O fumigenă','Cameră Full HD pe armă sau cască'] }
+      ],
+      services: [
+        { t:'Mentenanță Airsoft', d:'Servicii de mentenanță pentru replici Airsoft/Paintball.', icon:'wrench', href:'#mentenanta', go:this.nav('mentenanta') },
+        { t:'Jocuri private', d:'Organizăm jocuri private de Airsoft oriunde în țară.', icon:'crosshair', href:'#tipuri-de-joc', go:this.nav('tipuri-de-joc') },
+        { t:'Echipamente de închiriat', d:'Închiriem echipamente militare profesionale.', icon:'shield', href:'#echipament', go:this.nav('echipament') },
+        { t:'Evenimente speciale', d:'Organizăm evenimente speciale (farse/surprize) și corporate.', icon:'gift', href:'#servicii', go:this.nav('servicii') }
+      ],
+      equipHome: [
+        { label:'Replici', img:'assets/rifles.jpg' },
+        { label:'Pistoale', img:'assets/pistols.jpg' },
+        { label:'Optică / Protecție', img:'assets/optics.jpg' },
+        { label:'Veste & Accesorii', img:'assets/vest.jpg' },
+        { label:'Consumabile', img:'assets/bbs.jpg' }
+      ],
+
+      values: [
+        { t:'Profesionalism', d:'Oferim servicii de calitate, instruire completă și echipamente testate, pentru experiențe la cel mai înalt nivel.', icon:'badge-check' },
+        { t:'Siguranță', d:'Siguranța participanților este prioritatea noastră numărul unu. Respectăm reguli stricte și folosim echipamente conforme.', icon:'shield-check' },
+        { t:'Fairplay', d:'Joc corect, respect între jucători și arbitraj imparțial. Fairplay-ul este esența fiecărei misiuni reușite.', icon:'handshake' },
+        { t:'Comunitate', d:'Construim o comunitate unită de pasionați, unde prieteniile se leagă în teren și rămân și în afara lui.', icon:'users' }
+      ],
+      stats: [
+        { pre:'DIN', n:'2015', l:'Activi în airsoft', icon:'calendar' },
+        { n:'150+', l:'Evenimente organizate', icon:'crosshair' },
+        { n:'1000+', l:'Jucători mulțumiți', icon:'users' }
+      ],
+
+      airsoftCards: [
+        { t:'Replici Airsoft', d:'Replici realiste care funcționează cu arc, electric sau gaz, construite pentru performanță și fiabilitate.', icon:'crosshair' },
+        { t:'Bile de 6 mm', d:'Bile biodegradabile de 6 mm, concepute pentru acuratețe, distanță și impact controlat.', icon:'circle-dot' },
+        { t:'Fairplay', d:'Respectăm adversarii, regulile și organizatorii. Airsoftul este despre onoare și sportivitate.', icon:'handshake' },
+        { t:'Obiective pe echipe', d:'Misiunile sunt bazate pe obiective clare: captură, apărare, escortă, recunoaștere sau eliminare.', icon:'flag' },
+        { t:'Echipamente specifice', d:'Echipamente adaptate rolului tău: uniforme, veste, căști, protecție și accesorii tactice.', icon:'shield' },
+        { t:'Siguranță pe primul loc', d:'Protecția ochilor este obligatorie. Respectăm distanțele minime de angajare și regulile de siguranță.', icon:'shield-check' }
+      ],
+      principles: [
+        { t:'Obiective', d:'fiecare misiune are scopuri clare.', icon:'target' },
+        { t:'Lucru în echipă', d:'nimeni nu câștigă de unul singur.', icon:'users' },
+        { t:'Fairplay', d:'respectăm adversarii și regulile jocului.', icon:'handshake' },
+        { t:'Siguranță', d:'prioritatea noastră numărul 1, pe teren și în afara lui.', icon:'shield' }
+      ],
+      whyAirsoft: [
+        { t:'Adrenalină', d:'Trăiești momente intense în scenarii realiste și pline de acțiune.', icon:'zap' },
+        { t:'Strategie', d:'Îți dezvolți gândirea tactică și capacitatea de a lua decizii rapide.', icon:'target' },
+        { t:'Disciplină', d:'Airsoftul te învață răbdare, control și respect pentru reguli.', icon:'medal' },
+        { t:'Lucru în echipă', d:'Comunicarea și încrederea în echipă sunt cheia oricărei misiuni reușite.', icon:'users' },
+        { t:'Mișcare', d:'Joci în aer liber, te miști, te antrenezi și îți depășești limitele.', icon:'footprints' },
+        { t:'Comunitate', d:'Alături de o comunitate pasionată, unită de aceeași pasiune.', icon:'users-round' }
+      ],
+      gameTypes: [
+        { n:'01', t:'Cover Me', d:'O echipă atacă, cealaltă se apără. Echipa în atac trebuie să avanseze și să îndeplinească obiectivul, în timp ce apărătorii trebuie să-i oprească.', icon:'shield', img:'assets/game-coverme.jpg' },
+        { n:'02', t:'The Hitman', d:'Un jucător este „Hitman-ul" și trebuie să elimine o țintă secretă. Ținta știe cine este Hitman-ul și trebuie să supraviețuiască până la finalul timpului limită.', icon:'crosshair', img:'assets/game-hitman.jpg' },
+        { n:'03', t:'The Bomb', d:'Atacatorii trebuie să planteze bomba în zona indicată și să o apere până la detonare. Apărătorii trebuie să împiedice plantarea sau să dezarmeze bomba.', icon:'bomb', img:'assets/game-bomb.jpg' },
+        { n:'04', t:'Death-Match', d:'Fiecare jucător pentru el! Scopul este simplu: elimină cât mai mulți adversari. Jocul se termină când se atinge scorul stabilit sau timpul limită.', icon:'skull', img:'assets/game-deathmatch.jpg' },
+        { n:'05', t:'Capture The Flag', d:'Capturează steagul echipei adverse și adu-l în baza ta, în timp ce îți protejezi propriul steag. Strategie, viteză și comunicare sunt esențiale.', icon:'flag', img:'assets/corner-fire.jpg' },
+        { n:'06', t:'The Good Guys & The Bad Guys', d:'Două echipe cu obiective diferite. „Good Guys" trebuie să protejeze ținte VIP, iar „Bad Guys" trebuie să le elimine sau să îndeplinească misiunea secundară.', icon:'users', img:'assets/cqb-night.jpg' },
+        { n:'07', t:'Russian Roulette', d:'Un joc de nervi, curaj și încredere. Jucătorii trag pe rând... cine rămâne ultimul în joc? (Versiune airsoft safe – fără risc real, doar adrenalină!)', icon:'target', img:'assets/smoke-grenade.jpg' }
+      ],
+
+      equipBenefits: [
+        { t:'Echipamente testate', d:'Testate pe teren, pentru performanță reală.', icon:'shield-check' },
+        { t:'Suport dedicat', d:'Consiliere înainte și după achiziție.', icon:'headphones' },
+        { t:'Livrare rapidă', d:'Livrare în 1-2 zile lucrătoare în toată România.', icon:'truck' },
+        { t:'Garanție calitate', d:'Produse originale și garanție pentru fiecare achiziție.', icon:'badge-check' }
+      ],
+      kitItems: ['Uniformă tactică','Vestă + 3 încărcătoare','Pistol + toc','Protecție ochi & față','Accesorii esențiale','Geantă transport'],
+
+      massacresFeatures: [
+        { t:'Realism', d:'Produse și reguli fidel echipamentului și tacticilor reale', icon:'crosshair' },
+        { t:'Strategie', d:'Fiecare decizie poate schimba cursul misiunii', icon:'target' },
+        { t:'Coordonare', d:'Echipa ta este arma ta principală', icon:'radio' },
+        { t:'Sacrificiu', d:'Succesul cere risc, disciplină și determinare', icon:'award' },
+        { t:'Organizare', d:'Eveniment construit după standarde profesionale', icon:'clipboard-list' }
+      ],
+      massacresCards: [
+        { t:'Harta', d:'Explorează harta completă a zonei de joc, puncte cheie, acces și zone de interes.', icon:'map' },
+        { t:'Informații esențiale', d:'Detalii importante despre acces, program, facilități, cazare și logistică.', icon:'info' },
+        { t:'Scenariu', d:'Povestea, obiectivele, misiunile și regulile speciale ale evenimentului.', icon:'crosshair' },
+        { t:'Regulament general', d:'Regulile de bază aplicabile tuturor participanților la eveniment.', icon:'file-text' },
+        { t:'Regulament intern', d:'Norme interne, disciplină, sancțiuni și reguli specifice evenimentului.', icon:'shield' }
+      ],
+      massacresInfo: [
+        { n:'3 – 6 Iulie 2026', l:'4 zile de misiuni non-stop', icon:'calendar' },
+        { n:'250 – 400', l:'Jucători din întreaga țară și străinătate', icon:'users' },
+        { n:'Fațiuni', l:'Unități militare realiste', icon:'shield' },
+        { n:'Teren vast', l:'Păduri, zone urbane, teren deschis, relief variat', icon:'map' },
+        { n:'Comunicație', l:'Radio obligatoriu pentru toate echipele', icon:'radio' },
+        { n:'24/7', l:'Acțiune continuă, zi și noapte', icon:'clock' }
+      ],
+
+      servicesMain: [
+        { t:'Mentenanță Airsoft', d:'Servicii de mentenanță replici Airsoft/Paintball.', icon:'wrench', img:'assets/serv-mentenanta.png', go:this.nav('mentenanta') },
+        { t:'Jocuri private', d:'Organizăm jocuri private de Airsoft oriunde în țară.', icon:'crosshair', img:'assets/serv-jocuri.png', go:this.nav('tipuri-de-joc') },
+        { t:'Echipamente militare de închiriat', d:'Închiriem echipamente militare profesionale pentru filmări/figurație.', icon:'shield', img:'assets/serv-inchiriere.png', go:this.nav('echipament') },
+        { t:'Evenimente speciale', d:'Organizăm evenimente speciale (farse/surprize) și evenimente corporate.', icon:'gift', img:'assets/serv-evenimente.png', go:this.nav('contact') }
+      ],
+      servicesConex: [
+        { t:'Publicitate', d:'Oferim suport și logistică pentru proiecte de publicitate, spoturi și campanii promoționale.', icon:'megaphone', img:'assets/serv-publicitate.png', go:this.nav('publicitate') },
+        { t:'Case de film', d:'Colaborăm cu case de film pentru producții de cinema, seriale și videoclipuri muzicale.', icon:'clapperboard', img:'assets/serv-casefilm.png', go:this.nav('publicitate') }
+      ],
+
+      mentenantaSteps: [
+        { t:'Diagnosticare', d:'Verificăm complet replica și identificăm cauza exactă a problemei.', icon:'search' },
+        { t:'Reparare', d:'Înlocuim piesele defecte și readucem replica la parametri optimi.', icon:'wrench' },
+        { t:'Upgrade', d:'Îmbunătățim performanța: FPS, rate of fire, precizie și fiabilitate.', icon:'arrow-up-circle' },
+        { t:'Consultanță', d:'Te sfătuim în alegerea pieselor și a configurației potrivite pentru tine.', icon:'message-circle' }
+      ],
+      mentenantaGama: ['Replici manuale','Electrice AEP / AEG','Gaz și CO2','GBB / NBB'],
+      publicitateCards: [
+        { t:'Recuzită militară', d:'Replici, uniforme și accesorii autentice pentru producții de film și reclame.', icon:'shield' },
+        { t:'Echipamente', d:'Echipamente militare profesionale pentru figurație și scene de acțiune.', icon:'package' },
+        { t:'Consultanță', d:'Asistență tehnică pentru autenticitate militară și coordonarea scenelor.', icon:'message-circle' },
+        { t:'Logistică', d:'Suport logistic complet pentru producții de cinema, seriale și videoclipuri.', icon:'truck' }
+      ],
+      recrutariBenefits: [
+        { t:'Antrenamente tactice', d:'Sesiuni regulate de instruire alături de jucători experimentați.', icon:'target' },
+        { t:'Echipament la dispoziție', d:'Acces la replici și echipamente profesionale de înaltă calitate.', icon:'shield' },
+        { t:'Evenimente exclusive', d:'Participare la jocuri private și evenimente MILSIM internaționale.', icon:'flame' },
+        { t:'Comunitate unită', d:'O echipă pasionată unde prietenia și fairplay-ul sunt pe primul loc.', icon:'users' }
+      ],
+
+      galleryAlbums: [
+        { t:'Alte Evenimente', n:'128 fotografii', icon:'images', img:'assets/album-evenimente.jpg' },
+        { t:'Visul Alb', n:'86 fotografii', icon:'snowflake', img:'assets/album-visul-alb.jpg' },
+        { t:'Savage Easter', n:'94 fotografii', icon:'egg', img:'assets/album-savage.jpg' }
+      ],
+      galleryPhotos: [
+        { label:'sniper · ghillie', img:'assets/gal-sniper.jpg' }, { label:'asalt urban', img:'assets/gal-extra.jpg' }, { label:'echipă · pădure', img:'assets/gal-patrol.jpg' },
+        { label:'CQB interior', img:'assets/cqb-night.jpg' }, { label:'lunetist', img:'assets/sniper-forest.jpg' }, { label:'victorie', img:'assets/gal-sunset.jpg' },
+        { label:'recunoaștere', img:'assets/gal-grass.jpg' }, { label:'camuflaj', img:'assets/gal-reload.jpg' }, { label:'breach', img:'assets/corner-fire.jpg' }
+      ].map(p => ({ ...p, openClick: () => this.setState({ lightbox: p }) })),
+      galleryVideos: [
+        { t:'Massacres 2024 – Aftermovie', d:'Recapitularea celui mai intens eveniment al anului.', dur:'03:24', img:'assets/gal-sunset.jpg' },
+        { t:'Visul Alb – Winter Ops 2024', d:'O experiență unică în zăpadă. Atmosferă, strategie, adrenalină.', dur:'02:18', img:'assets/album-visul-alb.jpg' },
+        { t:'Savage Easter 2024', d:'Misiuni speciale și provocări în spiritul sărbătorilor.', dur:'01:57', img:'assets/album-savage.jpg' },
+        { t:'CQB Training – Arena Lupilor', d:'Exerciții tactice în clădiri și spații restrânse.', dur:'02:45', img:'assets/gal-extra.jpg' },
+        { t:'Best Moments 2024', d:'Cele mai tari momente din teren, într-un singur clip.', dur:'01:39', img:'assets/game-deathmatch.jpg' }
+      ].map(v => ({ ...v, openClick: () => this.setState({ videoModal: v }) })),
+      galTab: this.state.galTab,
+      setFoto:()=>this.setState({galTab:'foto'}), setVideo:()=>this.setState({galTab:'video'}),
+      isFoto: this.state.galTab==='foto', isVideo: this.state.galTab==='video',
+      tabFotoStyle: this.tabStyle(this.state.galTab==='foto'), tabVideoStyle: this.tabStyle(this.state.galTab==='video'),
+
+      lightbox: this.state.lightbox,
+      openLightbox:(label)=>()=>this.setState({lightbox:label}),
+      closeLightbox:()=>this.setState({lightbox:null}),
+      hasLightbox: !!this.state.lightbox,
+      lightboxImg: this.state.lightbox ? this.state.lightbox.img : '',
+      lightboxLabel: this.state.lightbox ? this.state.lightbox.label : '',
+      videoModal: this.state.videoModal,
+      openVideo:(v)=>()=>this.setState({videoModal:v}),
+      closeVideo:()=>this.setState({videoModal:null}),
+      hasVideoModal: !!this.state.videoModal,
+      videoModalTitle: this.state.videoModal ? this.state.videoModal.t : '',
+
+      equipFilters: ['Toate','Arme','Pistoale','Uniforme','Accesorii','Protecție','Optică','Recuzită'].map(f => ({
+        label: f, go: () => this.setState({ eqFilter: f }),
+        style: {
+          padding:'9px 18px', borderRadius:'9px', fontFamily:"'Oswald',sans-serif", fontWeight:600, fontSize:'13.5px',
+          letterSpacing:'.04em', textTransform:'uppercase', cursor:'pointer', whiteSpace:'nowrap',
+          border:'1px solid '+(this.state.eqFilter===f?'rgba(255,194,46,.6)':'rgba(255,255,255,.1)'),
+          background: this.state.eqFilter===f?'linear-gradient(135deg,rgba(255,194,46,.22),rgba(120,88,20,.3))':'rgba(255,255,255,.03)',
+          color: this.state.eqFilter===f?'#FFE6A8':'#c2c5cc'
+        }
+      })),
+      equipCats: [
+        { t:'Uniforme', d:'Uniforme tactice și camuflaje pentru orice misiune.', icon:'shirt', cats:['Uniforme','Protecție'], img:'assets/vest.jpg' },
+        { t:'Arme Automate', d:'Replici performante pentru jocuri dinamice.', icon:'crosshair', cats:['Arme'], img:'assets/rifles.jpg' },
+        { t:'Pistoale', d:'Pistoale airsoft fiabile și precise.', icon:'target', cats:['Pistoale','Arme'], img:'assets/pistols.jpg' },
+        { t:'Pușcă cu lunetă', d:'Precizie la distanță. Putere și consistență.', icon:'scan-line', cats:['Arme','Optică'], img:'assets/sniper-grass.jpg' },
+        { t:'Accesorii Arme', d:'Upgrade-uri esențiale pentru performanță.', icon:'settings', cats:['Accesorii','Optică','Protecție'], img:'assets/optics.jpg' },
+        { t:'Recuzită Filmări', d:'Recuzită profesională pentru filmări și scenarii.', icon:'clapperboard', cats:['Recuzită'], img:'assets/recuzita.png' }
+      ].filter(c => this.state.eqFilter==='Toate' || c.cats.includes(this.state.eqFilter)),
+
+      reguliData: [
+        { t:'Protecția ochilor obligatorie', d:'Ochelarii sau masca de protecție pentru ochi sunt obligatorii pe tot parcursul jocului. Nu se scot măștile în zona de joc sub nicio formă.' },
+        { t:'Recunoașterea loviturilor / fairplay', d:'Orice lovitură validă se anunță prin „HIT!" și ridicarea mâinii. Fairplay-ul este esența airsoftului – respectă-l mereu.' },
+        { t:'Comportament civilizat pe teren', d:'Respect față de adversari, coechipieri și organizatori. O atitudine pozitivă face jocul mai bun pentru toți.' },
+        { t:'Blind fire interzis', d:'Tragerea fără a privi în direcția țintei (de după colțuri sau acoperiri) este strict interzisă din motive de siguranță.' },
+        { t:'Agresivitate verbală sau fizică interzisă', d:'Orice formă de agresivitate duce la eliminarea imediată din joc și din eveniment.' },
+        { t:'Limite de putere / viteză replici', d:'Fiecare categorie de replică are limite de viteză (FPS) și distanțe minime de angajare, verificate la chronograph.' },
+        { t:'Reguli CQB, pădure, DMR, sniper', d:'Fiecare tip de teren și rol are reguli specifice de FPS și distanță minimă de angajare, pentru siguranța tuturor.' }
+      ].map((it, i) => ({
+        ...it, open: this.state.openRule===i,
+        toggle: () => this.setState(s => ({ openRule: s.openRule===i ? -1 : i })),
+        chevStyle: { width:'20px', height:'20px', color:'#FFC22E', transition:'transform .25s', transform: this.state.openRule===i?'rotate(180deg)':'none', flexShrink:0 },
+        num: String(i+1).padStart(2,'0')
+      })),
+
+      serviceForm: this.state.serviceForm, serviceErrors: this.state.serviceErrors, serviceSent: this.state.serviceSent, serviceNotSent: !this.state.serviceSent,
+      onServiceField: (e) => { const { name, value } = e.target; this.setState(s => ({ serviceForm:{...s.serviceForm,[name]:value}, serviceErrors:{...s.serviceErrors,[name]:''} })); },
+      submitService: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = this.state.serviceForm; const er = {};
+        if (!f.nume.trim()) er.nume = 'Te rugăm să-ți completezi numele.';
+        if (!f.telefon.trim()) er.telefon = 'Introdu un număr de telefon.';
+        if (!f.mesaj.trim()) er.mesaj = 'Descrie pe scurt problema.';
+        if (Object.keys(er).length) { this.setState({ serviceErrors: er }); return; }
+        this.setState({ serviceSent: true, serviceErrors: {} });
+      },
+
+      contactGrid: { display:'grid', gridTemplateColumns: col2?'1fr 1fr':'1fr', gap: col2?'28px':'24px', alignItems:'start' },
+      form: this.state.form, errors: this.state.errors, sent: this.state.sent, notSent: !this.state.sent,
+      onField: (e) => { const { name, value } = e.target; this.setState(s => ({ form:{...s.form,[name]:value}, errors:{...s.errors,[name]:''} })); },
+      submitContact: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = this.state.form; const er = {};
+        if (!f.nume.trim()) er.nume = 'Te rugăm să-ți completezi numele.';
+        if (!f.email.trim()) er.email = 'Te rugăm să introduci e-mailul.';
+        else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) er.email = 'Adresă de e-mail invalidă.';
+        if (!f.mesaj.trim()) er.mesaj = 'Scrie-ne un mesaj.';
+        if (Object.keys(er).length) { this.setState({ errors: er }); return; }
+        this.setState({ sent: true, errors: {} });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
